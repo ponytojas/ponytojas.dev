@@ -1,21 +1,21 @@
-# Design refinement staging
+# Website staging
 
-The review site is configured at **https://staging.ponytojas.dev** in Coolify. It is a separate application and environment; the live site continues to deploy from `main`.
+The website runs on **Dokploy** behind Traefik and Cloudflare. The live site deploys from `main`. The staging hostname and the independent Dokploy application were retained during the November 2026 migration. Before the December readiness work the staging service was scaled to zero and served only an HTTP route at the origin.
 
 | Setting | Value |
 | --- | --- |
-| Source branch | `security/dependencies-runtime-20261021` |
-| Coolify dashboard | `https://admin.ponytojas.dev` |
-| Project UUID | `ngkoow8s8wk4swkc8gkwg88c` |
-| Staging environment UUID | `3z8fgskc4iipaoqlkybywhxj` |
-| Staging application UUID | `byklmsauj3b0shso2zr5shg2` |
-| Build | Repository multi-stage `Dockerfile`; frozen pnpm install, then `pnpm build` |
+| Source branch for readiness review | `improve/agent-readiness` |
+| Dokploy dashboard | `https://admin.ponytojas.dev` |
+| Staging application | `ponytojas-staging-gglcbh` |
+| Staging hostname | `staging.ponytojas.dev` |
+| Build | Repository `Dockerfile` at context `.` |
 | Output | Static `/dist`, served on container port 80 |
-| Build variables | `SITE_ENV=staging`; Node 24 and pnpm 10.34.6 are defined in the Dockerfile |
-| Runtime limits | 256 MiB memory, 0.5 CPU |
-| Automatic deployment | Disabled; deploy this resource explicitly after checks |
+| Build-time arguments | `SITE_ENV=staging` |
+| Automatic deployment | Keep disabled and deploy this application explicitly after checks |
 
-`SITE_ENV=staging` adds `noindex, nofollow` to HTML and `Disallow: /` to `robots.txt`. Coolify also excludes the staging domain from indexing through its response headers. This public review site uses static authored content and needs no production database or service credentials. Indexing exclusions do not restrict who can open its URL.
+`SITE_ENV=staging` adds `noindex, nofollow` to HTML and `Disallow: /` to `robots.txt`. The Nginx configuration emits `X-Robots-Tag: noindex, nofollow` for the staging hostname, including Markdown and other non-HTML responses. The public review site uses static content and requires no production data or credentials.
+
+Configure HTTPS for the staging domain in Dokploy with the Let's Encrypt resolver and port 80. Verify the origin certificate matches the staging hostname and the public hostname serves the staging build through Cloudflare in Full (strict) mode.
 
 ## Local development on the VPS
 
@@ -50,17 +50,19 @@ The separate `verify-safe-area.mjs` runner checks Chromium and WebKit with simul
 
 The latest design pass adds an active-section navigation indicator, softer project preview grids, larger mobile project labels and previews, numbered About principle rows, keyboard focus treatments for cards, and a visible footer email address. It preserves the original hero scroll cue, animated name, and mobile menu entrance animation.
 
-## Future changes
+## Readiness checks and rollback
 
-Keep work on the improvement branch. Run checks, push that branch, and deploy only the staging UUID above. Credentials belong in Coolify or a private local credential store. Do not place tokens in commands that print them, in repository files, or in PR descriptions.
+Build both variants with the repository Dockerfile. For staging use `--build-arg SITE_ENV=staging`. On each content URL, alternate `Accept: text/html` and `Accept: text/markdown` on GET and HEAD. The Markdown response must include `Content-Type: text/markdown; charset=utf-8` and both variants must include `Vary: Accept`. Nginx defaults to HTML when both types are listed. Test an unknown path and a direct request to a generated Markdown path for HTTP 404. Request staging with its own hostname to verify the robots header and build exclusions together.
 
-The owner must explicitly request production promotion before merging into `main` or deploying the production application (`u44ckosccsoc8k8ggoo4ccc8`). Review the changes on staging first. Do not copy `SITE_ENV=staging` or the indexing exclusions to production.
+Cloudflare's **Bypass cache for negotiated portfolio pages** rule covers the homepage and the `/work/` and `/notes/` prefixes on the primary and staging domains. The **Redirect www to ponytojas.dev** rule redirects HTTP and HTTPS with status 301 while preserving the original path and query. The zone's minimum TLS version is 1.2. The rollback for each edge setting is to disable the named rule or restore the previous minimum TLS version separately.
 
-## Dependency review (2026-10-03)
+Before deploying staging, record its application and domain settings. To roll back, restore the previous source, build, and domain settings and the previous replica count. Review staging before promotion. The owner must explicitly authorize merging to `main` or deploying production. The production build uses the default `SITE_ENV=production`.
+
+## Historical dependency review (2026-10-03)
 
 Compatible dependency updates bring Astro to 7.3.5 and address 32 of the 33 advisory entries reported by the original lockfile, including the critical Astro advisory. One high advisory remains in `http-cache-semantics@4.2.0`, a direct Astro development dependency: [GHSA-ch52-4w7c-c8xp](https://github.com/advisories/GHSA-ch52-4w7c-c8xp). The package audit currently lists no patched release. This deployment serves static files through Nginx; it does not run Astro's Node server or HTTP cache in production. Reassess the advisory before enabling server rendering or shared HTTP caching, and update the lockfile when a patch is available.
 
-## Security refresh (2026-10-21)
+## Historical security refresh (2026-10-21)
 
 The staging resource now tracks `security/dependencies-runtime-20261021` and uses the repository Dockerfile, with `is_static=false` in Coolify because the Dockerfile already produces the final static Nginx image. It continues to expose port 80 with its original resource limits and indexing exclusions. Production remains on `main` with its existing deployment configuration.
 
@@ -70,6 +72,4 @@ The Dockerfile pins official Node/Nginx base digests, upgrades available Alpine 
 
 Local browser checks cover eight content routes at 320, 390, 768, and 1440 pixels, accessibility at 390/1440 pixels, images, disclosures, the mobile menu, project controls, lightbox, return navigation, and operation without JavaScript. Review artifacts are outside Git under `/home/ubuntu/website-review/security-20261021` and `/home/ubuntu/website-review/security-*`.
 
-Before an explicitly authorized production promotion, merge the reviewed branch and change the production build pack to `dockerfile`, Dockerfile location `/Dockerfile`, and `is_static=false`; preserve port 80, domain, proxy, limits, and production indexing. Ensure `SITE_ENV` is absent or `production`, never `staging`. A merge alone triggers the existing production auto-deploy, so coordinate that switch only with owner approval.
-
-The previous staging settings are backed up in the private host directory `/root/ponytojas-security-20261021`. Staging rollback restores branch `improve/site-design`, build pack `nixpacks`, `is_static=true`, and `/dist`, retaining `SITE_ENV=staging` and noindex exclusions, then explicitly redeploys staging. Do not apply those settings to production.
+The deployment and rollback referred to the retired Coolify applications. Current Dokploy instructions are above.

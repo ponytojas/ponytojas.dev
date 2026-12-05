@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getAllBlogPosts, type BlogPost } from "@/data/blog";
 import { formatDate } from "@/lib/formatDate";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import { personSchema } from "@/lib/structuredData";
 
 export function getStaticPaths() {
   return getAllBlogPosts().map((post) => ({
@@ -17,9 +18,26 @@ interface Props {
 
 const { post } = Astro.props;
 const { Component } = post;
+const site = Astro.site!;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    personSchema(site),
+    {
+      "@type": "BlogPosting",
+      "@id": new URL(`/notes/${post.slug}/`, site).href,
+      url: new URL(`/notes/${post.slug}/`, site).href,
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      author: { "@id": new URL("/#person", site).href },
+      inLanguage: "en",
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${post.title} — Daniel Villalobos`} description={post.excerpt}>
+<BaseLayout title={`${post.title} — Daniel Villalobos`} description={post.excerpt} structuredData={structuredData}>
   <header class="note-nav shell">
     <a href="/" aria-label="Back to Daniel Villalobos home">Daniel Villalobos</a>
     <a href="/#notes">← All notes</a>
