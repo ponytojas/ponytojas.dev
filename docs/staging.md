@@ -2,6 +2,8 @@
 
 The website runs on **Dokploy** behind Traefik and Cloudflare. The live site deploys from `main`. The staging hostname and the independent Dokploy application were retained during the November 2026 migration. Before the December readiness work the staging service was scaled to zero and served only an HTTP route at the origin.
 
+On 2026-12-05 Dokploy deployed readiness commit `d806a6c` to [the staging site](https://staging.ponytojas.dev). The HTTPS origin serves a valid Let's Encrypt certificate for the hostname and the staging service has one replica.
+
 | Setting | Value |
 | --- | --- |
 | Source branch for readiness review | `improve/agent-readiness` |
@@ -56,7 +58,7 @@ Build both variants with the repository Dockerfile. For staging use `--build-arg
 
 Cloudflare's **Bypass cache for negotiated portfolio pages** rule covers the homepage and the `/work/` and `/notes/` prefixes on the primary and staging domains. The **Redirect www to ponytojas.dev** rule redirects HTTP and HTTPS with status 301 while preserving the original path and query. The zone's minimum TLS version is 1.2. The rollback for each edge setting is to disable the named rule or restore the previous minimum TLS version separately.
 
-Before deploying staging, record its application and domain settings. To roll back, restore the previous source, build, and domain settings and the previous replica count. Review staging before promotion. The owner must explicitly authorize merging to `main` or deploying production. The production build uses the default `SITE_ENV=production`.
+To return staging to its pre-readiness state, stop the staging application, restore the source branch `security/dependencies-runtime-20261021`, clear the Docker context override, restore the previous autodeploy setting (enabled), and set the staging domain back to HTTP on port 80. Review staging before promotion. The owner must explicitly authorize merging to `main` or deploying production. The production build uses the default `SITE_ENV=production`.
 
 ## Historical dependency review (2026-10-03)
 
