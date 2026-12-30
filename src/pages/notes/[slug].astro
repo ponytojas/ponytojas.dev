@@ -38,7 +38,11 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={`${post.title} — Daniel Villalobos`} description={post.excerpt} structuredData={structuredData}>
+<BaseLayout
+  title={`${post.title} — Daniel Villalobos`}
+  description={post.excerpt}
+  structuredData={structuredData}
+>
   <nav class="note-nav shell" aria-label="Note navigation">
     <a href="/">Daniel Villalobos</a>
     <a href="/#notes">All notes</a>
@@ -48,7 +52,9 @@ const structuredData = {
     <header class="note-hero shell">
       <h1>{smartQuotes(post.title)}</h1>
       <p class="excerpt">{smartQuotes(post.excerpt)}</p>
-      <p class="small muted">{formatDate(post.date)}, {post.readTime}</p>
+      <p class="small muted">
+        {formatDate(post.date)}, {post.readTime}
+      </p>
     </header>
 
     <article class="note-content shell prose">
@@ -58,18 +64,51 @@ const structuredData = {
 
   <footer class="note-footer shell small">
     <p>Thanks for reading.</p>
-    <a class="link" href="mailto:daniel.villalobosdel@icloud.com">Discuss this note</a>
+    <a class="link" href="mailto:daniel.villalobosdel@icloud.com">
+      Discuss this note
+    </a>
   </footer>
 </BaseLayout>
 
 <style>
-  .note-nav { display: flex; min-height: calc(var(--header) + env(safe-area-inset-top, 0px)); align-items: center; justify-content: space-between; padding-top: env(safe-area-inset-top, 0px); }
-  .note-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: var(--text-s); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
-  @media (hover: hover) { .note-nav a:hover { text-decoration-line: underline; } }
+  .note-nav {
+    display: flex;
+    min-height: calc(var(--header) + env(safe-area-inset-top, 0px));
+    align-items: center;
+    justify-content: space-between;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .note-nav a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-size: var(--text-s);
+    font-weight: 600;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  @media (hover: hover) {
+    .note-nav a:hover {
+      text-decoration-line: underline;
+    }
+  }
 
-  .note-hero { padding-block: clamp(var(--s12), 7vw, 7rem) var(--s16); }
-  h1 { max-width: 16ch; font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.96; }
-  .excerpt { max-width: 40ch; margin: var(--s8) 0 var(--s4); font-size: var(--text-l); line-height: 1.3; }
+  .note-hero {
+    padding-block: clamp(var(--s12), 7vw, 7rem) var(--s16);
+  }
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+  }
+  .excerpt {
+    max-width: 40ch;
+    margin: var(--s8) 0 var(--s4);
+    font-size: var(--text-l);
+    line-height: 1.3;
+  }
 
   .note-content {
     --tw-prose-body: var(--ink);
@@ -89,8 +128,24 @@ const structuredData = {
     font-size: var(--text-m);
     line-height: 1.6;
   }
-  .note-content :global(blockquote) { border-left-width: 4px; font-size: var(--text-l); font-style: normal; font-weight: 600; line-height: 1.25; }
-  .note-content :global(blockquote p)::before, .note-content :global(blockquote p)::after { content: none; }
+  .note-content :global(blockquote) {
+    border-left-width: 4px;
+    font-size: var(--text-l);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .note-content :global(blockquote p)::before,
+  .note-content :global(blockquote p)::after {
+    content: none;
+  }
 
-  .note-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s8); padding-block: var(--s6); }
+  .note-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2) var(--s8);
+    padding-block: var(--s6);
+  }
 </style>

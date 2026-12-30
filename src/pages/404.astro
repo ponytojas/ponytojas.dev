@@ -2,15 +2,33 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Page not found — Daniel Villalobos" description="This page could not be found. Explore Daniel Villalobos's selected work and notes.">
+<BaseLayout
+  title="Page not found — Daniel Villalobos"
+  description="This page could not be found. Explore Daniel Villalobos's selected work and notes."
+>
   <main class="shell" id="main-content" tabindex="-1">
     <h1>Nothing to see here.</h1>
     <p>This page may have moved. There’s still plenty to explore.</p>
-    <a class="link" href="/">Back to the good stuff</a>
+    <a class="link" href="/">
+      Back to the good stuff
+    </a>
   </main>
 </BaseLayout>
 
 <style>
-  main { display: flex; min-height: 100svh; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s6); }
-  h1 { max-width: 10ch; font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
+  main {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--s6);
+  }
+  h1 {
+    max-width: 10ch;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
 </style>

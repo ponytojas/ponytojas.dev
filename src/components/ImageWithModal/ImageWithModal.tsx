@@ -1,7 +1,9 @@
 import type React from "react";
 
-export interface ImageWithModalProps
-  extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "src"> {
+export interface ImageWithModalProps extends Omit<
+  React.ImgHTMLAttributes<HTMLImageElement>,
+  "src"
+> {
   src: string;
   fullSrc?: string;
   modalClassName?: string;

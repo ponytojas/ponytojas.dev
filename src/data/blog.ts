@@ -27,8 +27,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "everything-possible-doesnt-mean-everything-right",
-    title:
-      "If everything is possible, why do we keep building the wrong thing?",
+    title: "If everything is possible, why do we keep building the wrong thing?",
     date: "2026-02-02",
     excerpt:
       "Stop asking “what should we add next?” and start asking “what for?”, because every new feature brings new support… and sometimes it doesn't even bring real usage.",
@@ -41,8 +40,6 @@ export const blogPosts: BlogPost[] = [
 const byDateDesc = (a: BlogPost, b: BlogPost) =>
   new Date(b.date).getTime() - new Date(a.date).getTime();
 
-export const getAllBlogPosts = () => [...blogPosts].sort(byDateDesc);
-export const getLatestBlogPosts = (count = 3) =>
-  getAllBlogPosts().slice(0, count);
-export const getBlogPostBySlug = (slug: string) =>
-  blogPosts.find((post) => post.slug === slug);
+export const getAllBlogPosts = () => blogPosts.toSorted(byDateDesc);
+export const getLatestBlogPosts = (count = 3) => getAllBlogPosts().slice(0, count);
+export const getBlogPostBySlug = (slug: string) => blogPosts.find((post) => post.slug === slug);

@@ -14,7 +14,6 @@ export default defineConfig({
     plugins: [
       tailwindcss(),
       mdx({
-        providerImportSource: "@mdx-js/react",
         remarkPlugins: [remarkGfm, remarkFrontmatter],
       }),
     ],

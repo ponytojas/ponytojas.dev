@@ -37,13 +37,21 @@ export const simulateFlights = (agents = 90) => {
       y += speed;
       path.push([x, Math.round(y)]);
       crashed =
-        y < 0 || y > 1000 ||
-        pipes.some((pipe) => x >= pipe.x && x <= pipe.x + pipe.width && (y < pipe.top || y > pipe.bottom));
+        y < 0 ||
+        y > 1000 ||
+        pipes.some(
+          (pipe) => x >= pipe.x && x <= pipe.x + pipe.width && (y < pipe.top || y > pipe.bottom),
+        );
     }
 
     (crashed ? lost : through).push({ points: path.join(" "), end: path[path.length - 1] });
   }
 
   if (!through.length) throw new Error("No agent finished the run: adjust the simulation.");
-  return { pipes, flights: [...lost, ...through.slice(1)], winner: through[0], finished: through.length };
+  return {
+    pipes,
+    flights: [...lost, ...through.slice(1)],
+    winner: through[0],
+    finished: through.length,
+  };
 };

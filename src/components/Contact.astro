@@ -5,28 +5,63 @@ import { careerEntries } from "@/data/site";
 <footer class="contact" id="contact">
   <!-- The ground line the hero pillars stand on: same years, same inks. -->
   <div class="ground" aria-hidden="true">
-    {[...careerEntries].reverse().map(({ ink }) => <span data-ink={ink}></span>)}
+    {[...careerEntries].reverse().map(({ ink }) => (
+      <span data-ink={ink}></span>
+    ))}
   </div>
   <div class="shell">
     <p>Have a useful problem?</p>
-    <a class="call" href="mailto:daniel.villalobosdel@icloud.com">Let’s make it work.</a>
+    <a class="call" href="mailto:daniel.villalobosdel@icloud.com">
+      Let’s make it work.
+    </a>
     <div class="foot">
-      <a class="link" href="mailto:daniel.villalobosdel@icloud.com">daniel.villalobosdel@icloud.com</a>
+      <a class="link" href="mailto:daniel.villalobosdel@icloud.com">
+        daniel.villalobosdel@icloud.com
+      </a>
       <ul>
-        <li><a class="link" href="https://github.com/ponytojas" target="_blank" rel="noreferrer">GitHub</a></li>
-        <li><a class="link" href="https://www.linkedin.com/in/ponytojas/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a class="link" href="/cv-danielVillalobos.pdf" target="_blank" rel="noreferrer">CV</a></li>
+        <li>
+          <a class="link" href="https://github.com/ponytojas" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            class="link"
+            href="https://www.linkedin.com/in/ponytojas/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a class="link" href="/cv-danielVillalobos.pdf" target="_blank" rel="noreferrer">
+            CV
+          </a>
+        </li>
       </ul>
-      <p class="small muted">Spain, remote friendly. © <span data-year>2026</span> Daniel Villalobos</p>
+      <p class="small muted">
+        Spain, remote friendly. © <span data-year>2026</span> Daniel Villalobos
+      </p>
     </div>
   </div>
 </footer>
 
 <style>
-  .contact { margin-top: var(--section); }
-  .ground { display: flex; height: 1.5rem; }
-  .ground span { flex: 1; background: var(--plate); }
-  .shell { padding-block: clamp(var(--s12), 6vw, 6rem) calc(var(--s8) + env(safe-area-inset-bottom, 0px)); }
+  .contact {
+    margin-top: var(--section);
+  }
+  .ground {
+    display: flex;
+    height: 1.5rem;
+  }
+  .ground span {
+    flex: 1;
+    background: var(--plate);
+  }
+  .shell {
+    padding-block: clamp(var(--s12), 6vw, 6rem) calc(var(--s8) + env(safe-area-inset-bottom, 0px));
+  }
   .call {
     display: block;
     margin: var(--s4) 0 clamp(var(--s12), 8vw, 8rem);
@@ -37,7 +72,22 @@ import { careerEntries } from "@/data/site";
     line-height: 0.95;
     text-wrap: balance;
   }
-  @media (hover: hover) { .call:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.1em; } }
-  .foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s4) var(--s8); }
-  .foot ul { display: flex; gap: var(--s6); }
+  @media (hover: hover) {
+    .call:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.1em;
+    }
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s4) var(--s8);
+  }
+  .foot ul {
+    display: flex;
+    gap: var(--s6);
+  }
 </style>

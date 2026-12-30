@@ -24,7 +24,12 @@ const readings = Array.from({ length: 24 * 30 }, (_, i) => {
   const hour = i % 24;
   const day = Math.floor(i / 24);
   const light = (1 - Math.cos(((hour - 1 + Math.sin(day / 4) * 1.6) / 24) * Math.PI * 2)) / 2;
-  return { x: 64 + hour * 29.2, y: 64 + day * 30, r: 2.5 + light * 10, alert: day === 19 && hour === 4 };
+  return {
+    x: 64 + hour * 29.2,
+    y: 64 + day * 30,
+    r: 2.5 + light * 10,
+    alert: day === 19 && hour === 4,
+  };
 });
 
 // MyTasks: every day keeps less ink the further it is from Friday.
@@ -64,27 +69,33 @@ const containers = Array.from({ length: 12 }, (_, i) => ({
     </>
   )}
 
-  {slug === "labtools" && readings.map(({ x, y, r, alert }) => (
-    <circle class={alert ? "alert" : "paper"} cx={x} cy={y} r={alert ? 44 : r} />
-  ))}
-  {slug === "labtools" && readings.filter(({ alert }) => alert).map(({ x, y }) => (
-    <circle class="alert" cx={x} cy={y} r="44" />
-  ))}
+  {slug === "labtools" &&
+    readings.map(({ x, y, r, alert }) => (
+      <circle class={alert ? "alert" : "paper"} cx={x} cy={y} r={alert ? 44 : r} />
+    ))}
+  {slug === "labtools" &&
+    readings
+      .filter(({ alert }) => alert)
+      .map(({ x, y }) => <circle class="alert" cx={x} cy={y} r="44" />)}
 
-  {slug === "my-tasks" && days.map(({ letters, y, kept }) => (
-    <g transform={`translate(60 ${y}) scale(${dayScale})`}>
-      {letters.map(({ at, path }) => <path class="ink" d={path} transform={`translate(${at} 0)`} />)}
-      {kept < 1 && Array.from({ length: slats }, (_, i) => (
-        <rect
-          class="ground"
-          x="-20"
-          y={-14 + ((i + kept) * (capHeight + 28)) / slats}
-          width="2900"
-          height={((1 - kept) * (capHeight + 28)) / slats}
-        />
-      ))}
-    </g>
-  ))}
+  {slug === "my-tasks" &&
+    days.map(({ letters, y, kept }) => (
+      <g transform={`translate(60 ${y}) scale(${dayScale})`}>
+        {letters.map(({ at, path }) => (
+          <path class="ink" d={path} transform={`translate(${at} 0)`} />
+        ))}
+        {kept < 1 &&
+          Array.from({ length: slats }, (_, i) => (
+            <rect
+              class="ground"
+              x="-20"
+              y={-14 + ((i + kept) * (capHeight + 28)) / slats}
+              width="2900"
+              height={((1 - kept) * (capHeight + 28)) / slats}
+            />
+          ))}
+      </g>
+    ))}
 
   {slug === "flappy-ball" && (
     <>
@@ -104,26 +115,57 @@ const containers = Array.from({ length: 12 }, (_, i) => ({
     </>
   )}
 
-  {slug === "diun" && containers.map(({ x, y, behind }) => (
-    <g transform={`translate(${x} ${y})`}>
-      <g transform={behind ? "translate(-42 34)" : undefined}>
-        <rect class="plate-blue" width="330" height="128" />
+  {slug === "diun" &&
+    containers.map(({ x, y, behind }) => (
+      <g transform={`translate(${x} ${y})`}>
+        <g transform={behind ? "translate(-42 34)" : undefined}>
+          <rect class="plate-blue" width="330" height="128" />
+        </g>
+        <rect class="frame" x="5" y="5" width="320" height="118" />
+        {Array.from({ length: 9 }, (_, i) => (
+          <line class="frame" x1={37 + i * 32} x2={37 + i * 32} y1="28" y2="100" />
+        ))}
       </g>
-      <rect class="frame" x="5" y="5" width="320" height="118" />
-      {Array.from({ length: 9 }, (_, i) => <line class="frame" x1={37 + i * 32} x2={37 + i * 32} y1="28" y2="100" />)}
-    </g>
-  ))}
+    ))}
 </svg>
 
 <style>
-  .print { width: 100%; height: auto; }
-  .ground { fill: var(--plate); }
+  .print {
+    width: 100%;
+    height: auto;
+  }
+  .ground {
+    fill: var(--plate);
+  }
   /* Prints keep their own paper and ink in both colour schemes. */
-  .paper { fill: #ffffff; }
-  .ink { fill: #111111; }
-  .alert { fill: var(--yellow); }
-  .plate-blue { fill: var(--blue); }
-  .frame { fill: none; stroke: #111111; stroke-width: 10; }
-  .flight { fill: none; stroke: #ffffff; stroke-width: 2; opacity: 0.75; }
-  .winner { fill: none; stroke: var(--yellow); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+  .paper {
+    fill: #ffffff;
+  }
+  .ink {
+    fill: #111111;
+  }
+  .alert {
+    fill: var(--yellow);
+  }
+  .plate-blue {
+    fill: var(--blue);
+  }
+  .frame {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 10;
+  }
+  .flight {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    opacity: 0.75;
+  }
+  .winner {
+    fill: none;
+    stroke: var(--yellow);
+    stroke-width: 14;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
 </style>

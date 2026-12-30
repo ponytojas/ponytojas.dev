@@ -1,10 +1,58 @@
-# Website development
+# ponytojas.dev
 
-- Visual style: the subject supplies the material. Hero: each letter of VILLALOBOS stands on one career year, coloured by company; on portrait screens the companies become full-width strata under the condensed name, as thick as the years spent there. Projects: one SVG print each in `src/components/ProjectPrint.astro`, drawn from a rule stated in `src/data/site.ts`. White paper, black type, six inks, Archivo only; no decorative grain, labels or effects. Tokens live in `src/styles/tokens.css`.
-- Preserve the animated hero name and mobile menu entrance during refactors, with reduced-motion support. The owner rejected the added prominent hero work button; retain the CV link. The pillars running to the fold replace the scroll cue.
-- Use Node.js 24 or newer and pnpm 10. Install dependencies with `pnpm install --frozen-lockfile`.
-- Run `pnpm lint` and `pnpm build` before publishing changes. TypeScript 5.9 is retained for compatibility with the Astro checker’s language-service API.
-- Prefer native semantic HTML for navigation, disclosures, and dialogs. Verify keyboard operation and mobile layout, including navigation back from case studies and notes.
-- Production is `main` at `https://ponytojas.dev`. Improvement work belongs on a separate branch and Coolify application. Do not merge, push to `main`, or redeploy production without the user's explicit instruction.
-- Build staging with `SITE_ENV=staging`; set the staging domain's Coolify `noindex_domains` too. Never copy production credentials or shared data into previews.
-- Deployment details and checks belong in `docs/staging.md`. Never commit credentials or generated review screenshots.
+Personal site of Daniel Villalobos. Static Astro 7 (Vite 8), React 19 for static markup only (nothing hydrates), Tailwind 4, MDX. Nginx serves the build. Public copy is in English.
+
+## Commands
+
+Node 24 or newer. pnpm switches to the version in `package.json` by itself.
+
+| Task                       | Command                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Install                    | `pnpm install --frozen-lockfile`, then once `pnpm exec playwright install chromium webkit`                         |
+| Develop                    | `pnpm dev` (port 4321; Astro runs it in the background for agents: `pnpm exec astro dev status`, `logs` or `stop`) |
+| Everything CI runs         | `pnpm check` (about 15 seconds)                                                                                    |
+| Format, lint, types        | `pnpm format` (oxfmt), `pnpm lint` (oxlint), `pnpm typecheck` (`astro check`)                                      |
+| Browser tests              | `pnpm build && pnpm test`; one file: `pnpm test pages`; one page: `pnpm test -g shiori`                            |
+| Same tests on a deployment | `BASE_URL=https://staging.ponytojas.dev pnpm test` (also runs the Nginx checks)                                    |
+
+Tests run against `dist`, so build first. Run `pnpm check` before you push.
+
+## Where things live
+
+| Path                                                  | What it holds                                                              |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| `src/data/site.ts`                                    | Projects shown on the home page, career entries, inks                      |
+| `src/data/projects.ts`, `src/data/blog.ts`            | Registries that connect the MDX bodies to their pages                      |
+| `src/content/projects`, `src/content/notes`           | MDX bodies                                                                 |
+| `src/content/experiences`, `src/content/publications` | Longer texts that no page renders. The visible career text is in `site.ts` |
+| `src/components/ProjectPrint.astro`                   | One SVG print per project                                                  |
+| `src/lib/viewer.ts`                                   | Image viewer: swipe, pinch, zoom, keyboard                                 |
+| `src/data/letterforms.ts`                             | Generated outlines of the hero letters. Do not edit by hand                |
+| `src/styles/tokens.css`                               | Colours, type scale, spacing. Use these variables, not literal values      |
+| `scripts/generate-markdown.mjs`                       | Writes the Markdown version of each page after the build                   |
+| `deploy/nginx.conf`                                   | Markdown negotiation, 404, staging robots header                           |
+
+To add or change a project, note or job, follow `.claude/skills/manage-portfolio-content/SKILL.md`.
+
+## Design
+
+- The subject supplies the material. White or near-black paper, six inks, Archivo only. No decorative grain, labels or effects.
+- Hero: each letter of VILLALOBOS stands on one career year, coloured by company. On portrait screens the companies are full-width strata under the condensed name, as thick as the years spent there.
+- Each project has one print, drawn from the rule written in `site.ts`.
+- Keep the hero name and mobile menu animations, and support reduced motion. Keep the CV link. The owner rejected a prominent work button in the hero.
+- Prefer native HTML for navigation, disclosures and dialogs.
+
+## Traps
+
+- Wide content in MDX (diagrams, tables) can stretch the page sideways on phones. The `pages` tests catch it at 320px.
+- `inkColor` in `site.ts` repeats the ink values of `tokens.css`, because meta tags cannot read CSS variables. Change both.
+- Scripts must start on `astro:page-load`: `ClientRouter` replaces pages without a reload.
+- An Nginx `location` with its own `error_page` or `add_header` loses the ones it would inherit.
+- TypeScript stays on 6: `@astrojs/check` does not support 7 yet. `pnpm-workspace.yaml` explains the other pins.
+- Emulated phones do not show Safari's toolbar or real touch. Say so when a change needs a physical iPhone.
+
+## Releases
+
+- Merging to `main` deploys https://ponytojas.dev through Dokploy. Do not merge, push to `main` or redeploy production unless the owner asks for it.
+- Work on a branch and open a pull request. Staging deploys by hand from any branch: see `docs/staging.md`.
+- Never commit credentials or review screenshots. Never copy production credentials or shared data into previews.

@@ -8,35 +8,82 @@ import { engineeringPrinciples } from "@/data/site";
     <div class="layout">
       <div class="copy">
         <p class="intro">
-          I’m Daniel, a senior software engineer in Spain. I treat
-          architecture as a living system. I focus on how things communicate,
-          change and fail without taking everything down.
+          I’m Daniel, a senior software engineer in Spain. I treat architecture as a living system.
+          I focus on how things communicate, change and fail without taking everything down.
         </p>
         <ul>
           {engineeringPrinciples.map(({ title, detail }) => (
-            <li><strong>{title}.</strong> {detail}</li>
+            <li>
+              <strong>{title}.</strong> {detail}
+            </li>
           ))}
         </ul>
       </div>
       <figure>
         <div class="photos">
-          <img src="/juno-min/photo5.webp" alt="Juno, Daniel's lop-eared rabbit" width="256" height="266" loading="lazy" />
-          <img src="/otis-min/photo1.webp" alt="Otis, Daniel's white rabbit, resting beside his hay tray" width="256" height="236" loading="lazy" />
+          <img
+            src="/juno-min/photo5.webp"
+            alt="Juno, Daniel's lop-eared rabbit"
+            width="256"
+            height="266"
+            loading="lazy"
+          />
+          <img
+            src="/otis-min/photo1.webp"
+            alt="Otis, Daniel's white rabbit, resting beside his hay tray"
+            width="256"
+            height="236"
+            loading="lazy"
+          />
         </div>
-        <figcaption class="small">Juno and Otis, the CEOs. I write the software. They run the household.</figcaption>
+        <figcaption class="small">
+          Juno and Otis, the CEOs. I write the software. They run the household.
+        </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
 <style>
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s12) var(--gap); }
-  .intro { max-width: 34ch; font-size: var(--text-l); letter-spacing: -0.01em; line-height: 1.3; }
-  ul { margin-top: var(--s8); }
-  li + li { margin-top: var(--s2); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s12) var(--gap);
+  }
+  .intro {
+    max-width: 34ch;
+    font-size: var(--text-l);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  ul {
+    margin-top: var(--s8);
+  }
+  li + li {
+    margin-top: var(--s2);
+  }
   /* The photos are 256 px files: never show them larger. */
-  .photos { display: flex; gap: var(--s4); max-width: 33rem; }
-  img { flex: 1; min-width: 0; width: 100%; max-width: 256px; height: auto; aspect-ratio: 1; object-fit: cover; }
-  figcaption { max-width: 40ch; margin-top: var(--s3); }
-  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  .photos {
+    display: flex;
+    gap: var(--s4);
+    max-width: 33rem;
+  }
+  img {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 256px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  figcaption {
+    max-width: 40ch;
+    margin-top: var(--s3);
+  }
+  @media (max-width: 800px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

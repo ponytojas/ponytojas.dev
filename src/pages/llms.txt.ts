@@ -4,11 +4,11 @@ import { getAllBlogPosts } from "@/data/blog";
 
 export const GET: APIRoute = ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
-  const projects = featuredProjects.map((project) =>
-    `- [${project.title}](${url(`/work/${project.slug}/`)}): ${project.description}`,
+  const projects = featuredProjects.map(
+    (project) => `- [${project.title}](${url(`/work/${project.slug}/`)}): ${project.description}`,
   );
-  const notes = getAllBlogPosts().map((post) =>
-    `- [${post.title}](${url(`/notes/${post.slug}/`)}): ${post.excerpt}`,
+  const notes = getAllBlogPosts().map(
+    (post) => `- [${post.title}](${url(`/notes/${post.slug}/`)}): ${post.excerpt}`,
   );
   const body = [
     "# Daniel Villalobos",
