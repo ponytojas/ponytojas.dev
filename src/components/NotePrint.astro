@@ -1,0 +1,114 @@
+---
+import { screwHeads } from "@/components/ui/NoteBreak";
+import type { Ink } from "@/data/site";
+
+// One print per note, 1600 × 840. The rule that draws it is in data/blog.ts.
+interface Props {
+  slug: string;
+  ink: Ink;
+}
+
+const { slug, ink } = Astro.props;
+const noise = (n: number) => Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1;
+
+// Screws: the same 32, but each department has its own head and its own count.
+const departments = (
+  [
+    { head: "slot", missing: [13] },
+    { head: "cross", missing: [] },
+    { head: "hex", missing: [6, 21, 30] },
+    { head: "square", missing: [9, 26] },
+  ] as const
+).map(({ head, missing }, column) => ({
+  head,
+  x: column * 400,
+  screws: Array.from({ length: 32 }, (_, i) => ({
+    x: 74 + (i % 4) * 84,
+    y: 126 + Math.floor(i / 4) * 84,
+    turn: Math.round(noise(i + 1 + column * 40) * 180),
+    found: !(missing as readonly number[]).includes(i),
+  })).filter(({ found }) => found),
+}));
+
+// Everything is possible: features of any size fill the wall, few are used.
+const cell = 72;
+const [columns, rows] = [20, 10];
+const used = new Set([4, 23, 31, 58]);
+const taken = new Set<number>();
+const features: { x: number; y: number; width: number; height: number }[] = [];
+for (let at = 0; at < columns * rows; at++) {
+  if (taken.has(at)) continue;
+  const [x, y] = [at % columns, Math.floor(at / columns)];
+  const sizes = [
+    [2, 2],
+    [3, 1],
+    [1, 2],
+    [2, 1],
+    [1, 1],
+  ];
+  const first = Math.floor(noise(at + 7) * sizes.length);
+  const cells = ([width, height]: number[]) =>
+    Array.from(
+      { length: width * height },
+      (_, i) => at + (i % width) + columns * Math.floor(i / width),
+    );
+  const [width, height] = [...sizes.slice(first), [1, 1]].find(
+    (size) =>
+      x + size[0] <= columns && y + size[1] <= rows && cells(size).every((i) => !taken.has(i)),
+  )!;
+  for (const i of cells([width, height])) taken.add(i);
+  features.push({ x, y, width, height });
+}
+---
+
+<svg class="print" data-ink={ink} viewBox="0 0 1600 840" aria-hidden="true">
+  <rect class="ground" width="1600" height="840"></rect>
+
+  {slug === "dont-know-how-many-screws" &&
+    departments.map(({ head, x, screws }) => (
+      <g transform={`translate(${x} 0)`}>
+        {x > 0 && <rect class="ink" x="-5" width="10" height="840" />}
+        {screws.map((screw) => (
+          <g transform={`translate(${screw.x} ${screw.y}) rotate(${screw.turn})`}>
+            <circle class="ink" r="33" />
+            <path class="ground" d={screwHeads[head]} />
+          </g>
+        ))}
+      </g>
+    ))}
+
+  {slug === "everything-possible-doesnt-mean-everything-right" &&
+    features.map(({ x, y, width, height }, i) => (
+      <rect
+        class={used.has(i) ? "used" : "shipped"}
+        x={80 + x * cell + 7}
+        y={60 + y * cell + 7}
+        width={width * cell - 14}
+        height={height * cell - 14}
+      />
+    ))}
+</svg>
+
+<style>
+  /* Prints keep their own paper and ink in both colour schemes. */
+  .print {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ground {
+    fill: var(--plate);
+  }
+  .ink {
+    fill: #111111;
+  }
+  .shipped,
+  .used {
+    stroke: #ffffff;
+    stroke-width: 3;
+    fill: none;
+  }
+  .used {
+    fill: #ffffff;
+  }
+</style>

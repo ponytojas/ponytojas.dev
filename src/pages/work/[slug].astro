@@ -1,29 +1,21 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Mark from "@/components/Mark.astro";
 import ImageViewer from "@/components/ImageViewer.astro";
 import ProjectPrint from "@/components/ProjectPrint.astro";
 import TagList from "@/components/ui/TagList.astro";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { projects } from "@/data/projects";
-import { featuredProjects, inkColor } from "@/data/site";
+import { inkColor } from "@/data/site";
 
-export function getStaticPaths() {
-  return featuredProjects.map((project) => ({
+export const getStaticPaths = () =>
+  projects.map((project, index) => ({
     params: { slug: project.slug },
+    props: { project, nextProject: projects[(index + 1) % projects.length] },
   }));
-}
 
-const slug = Astro.params.slug ?? "";
-const project = featuredProjects.find((item) => item.slug === slug);
-const detail = projects.find((item) => item.id === slug);
-
-if (!project || !detail) {
-  return Astro.redirect("/#work");
-}
-
-const currentIndex = featuredProjects.findIndex((item) => item.slug === slug);
-const nextProject = featuredProjects[(currentIndex + 1) % featuredProjects.length];
-const Content = detail.Content;
+const { project, nextProject } = Astro.props;
+const { Content } = project;
 ---
 
 <BaseLayout
@@ -33,7 +25,10 @@ const Content = detail.Content;
 >
   <header class="case-header" data-ink={project.ink}>
     <nav class="shell case-nav" aria-label="Project navigation">
-      <a href="/">Daniel Villalobos</a>
+      <a class="home" href="/">
+        <Mark plain />
+        Daniel Villalobos
+      </a>
       <a href="/#work">All work</a>
     </nav>
 
@@ -62,16 +57,20 @@ const Content = detail.Content;
 
   <main class="case-main" id="main-content" tabindex="-1">
     <div class="shell">
-      <button
-        class="case-cover"
-        type="button"
-        data-image-modal
-        data-full-src={project.image}
-        aria-label={`Open image viewer: ${project.imageAlt}`}
-      >
-        <img src={project.image} alt={project.imageAlt} />
-        <span class="expand" aria-hidden="true"></span>
-      </button>
+      {project.image ? (
+        <button
+          class="case-cover"
+          type="button"
+          data-image-modal
+          data-full-src={project.image}
+          aria-label={`Open image viewer: ${project.imageAlt}`}
+        >
+          <img src={project.image} alt={project.imageAlt} />
+          <span class="expand" aria-hidden="true"></span>
+        </button>
+      ) : (
+        <div class="no-cover" />
+      )}
 
       <article class="project-prose">
         <Content components={{ pre: CodeBlock }} />
@@ -121,6 +120,9 @@ const Content = detail.Content;
     font-weight: 600;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
+  }
+  .case-nav .home {
+    gap: var(--s3);
   }
   @media (hover: hover) {
     .case-nav a:hover {
@@ -177,6 +179,10 @@ const Content = detail.Content;
     max-height: 52rem;
     object-fit: cover;
     object-position: top;
+  }
+
+  .no-cover {
+    height: var(--s16);
   }
 
   .project-prose {

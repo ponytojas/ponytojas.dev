@@ -1,4 +1,5 @@
 ---
+import NotePrint from "@/components/NotePrint.astro";
 import { getAllBlogPosts } from "@/data/blog";
 import { formatDate } from "@/lib/formatDate";
 import { smartQuotes } from "@/lib/typography";
@@ -13,6 +14,7 @@ const posts = getAllBlogPosts();
       {posts.map((post) => (
         <li>
           <a href={`/notes/${post.slug}`}>
+            <NotePrint slug={post.slug} ink={post.ink} />
             <h3>{smartQuotes(post.title)}</h3>
             <p>{smartQuotes(post.excerpt)}</p>
             <p class="small muted">
@@ -33,12 +35,10 @@ const posts = getAllBlogPosts();
   }
   a {
     display: block;
-    padding-top: var(--s4);
-    border-top: 4px solid var(--ink);
   }
   h3 {
     max-width: 22ch;
-    margin-bottom: var(--s4);
+    margin: var(--s4) 0 var(--s3);
     font-size: var(--text-l);
     line-height: 1.1;
   }

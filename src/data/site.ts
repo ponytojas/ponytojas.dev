@@ -11,23 +11,6 @@ export const inkColor: Record<Ink, string> = {
   sky: "#8ed0ff",
 };
 
-export type FeaturedProject = {
-  slug: string;
-  number: string;
-  title: string;
-  description: string;
-  year: string;
-  category: string;
-  tags: string[];
-  image: string;
-  imageAlt: string;
-  href?: string;
-  cta?: string;
-  ink: Ink;
-  /** The drawing rule behind the project's print, in one sentence. */
-  rule: string;
-};
-
 export type CareerEntry = {
   slug: string;
   /** First calendar year credited to this company in the hero. */
@@ -40,85 +23,6 @@ export type CareerEntry = {
   tags: string[];
   website: string;
 };
-
-export const featuredProjects: FeaturedProject[] = [
-  {
-    slug: "shiori",
-    number: "01",
-    title: "Shiori",
-    description:
-      "A self-hosted bookmark manager rebuilt around a tag-based operational reading workflow.",
-    year: "2026",
-    category: "Self-hosted product",
-    tags: ["Go", "React", "TypeScript", "SQLite"],
-    image: "/projects/shiori/inbox.webp",
-    imageAlt: "Shiori inbox with operational reading filters and saved bookmarks",
-    href: "https://github.com/ponytojas/shiori",
-    cta: "View repository",
-    ink: "red",
-    rule: "Each line is something saved. The bookmark shows how far the reading got.",
-  },
-  {
-    slug: "labtools",
-    number: "02",
-    title: "Labtools",
-    description:
-      "Inventory and live room telemetry built around the real routines of a neuroscience lab.",
-    year: "2025",
-    category: "Internal platform",
-    tags: ["Go", "MQTT", "IoT", "Data visualization", "Next.js"],
-    image: "/projects/labtools/dashboard.webp",
-    imageAlt: "Labtools monitoring dashboard",
-    ink: "green",
-    rule: "One dot per hour, one row per day. The colony breathes with the light, until one reading does not.",
-  },
-  {
-    slug: "my-tasks",
-    number: "03",
-    title: "MyTasks",
-    description: "A personal work log that became an AI-assisted reporting tool for a wider team.",
-    year: "2026",
-    category: "Product",
-    tags: ["Next.js", "PocketBase", "LLM"],
-    image: "/projects/my-tasks/main.webp",
-    imageAlt: "MyTasks weekly task interface",
-    href: "https://github.com/ponytojas/manage-tasks",
-    cta: "View repository",
-    ink: "yellow",
-    rule: "By Friday, half of Monday is gone.",
-  },
-  {
-    slug: "flappy-ball",
-    number: "04",
-    title: "Flappy-Ball RL",
-    description:
-      "Neural agents learning a tiny game through evolution, one chaotic generation at a time.",
-    year: "2026",
-    category: "Experiment",
-    tags: ["React", "Canvas", "Reinforcement learning"],
-    image: "/projects/flappy/main.gif",
-    imageAlt: "Flappy-Ball reinforcement learning simulation",
-    href: "https://github.com/ponytojas/Flappy-Ball-RL",
-    cta: "View repository",
-    ink: "blue",
-    rule: "Every line is one agent flying blind. Most hit a pipe. The yellow one learned.",
-  },
-  {
-    slug: "diun",
-    number: "05",
-    title: "Docker Image Update Notify",
-    description: "A lightweight Go service that watches containers and sends useful update alerts.",
-    year: "2025",
-    category: "Infrastructure",
-    tags: ["Go", "Docker API", "Cron", "Telegram"],
-    image: "/projects/diun/notifications.webp",
-    imageAlt: "Docker image update notifications",
-    href: "https://github.com/ponytojas/DIUN",
-    cta: "View repository",
-    ink: "pink",
-    rule: "A container that falls behind its image prints out of register.",
-  },
-];
 
 export const careerEntries: CareerEntry[] = [
   {
@@ -205,6 +109,15 @@ export const careerEntries: CareerEntry[] = [
     tags: ["Python", "NLG", "ETL", "Data", "Matlab", "AI"],
   },
 ];
+
+/** The hero counts ten years, one per letter of VILLALOBOS. */
+const careerEnd = careerEntries.at(-1)!.since + "VILLALOBOS".length;
+
+/** Companies, oldest first, with the years the hero gives each one. */
+export const careerStages = careerEntries.toReversed().map(({ ink, since }, order, all) => ({
+  ink,
+  years: (all[order + 1]?.since ?? careerEnd) - since,
+}));
 
 export const engineeringPrinciples = [
   {

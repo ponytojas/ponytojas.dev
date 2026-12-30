@@ -1,5 +1,5 @@
 ---
-import { careerEntries } from "@/data/site";
+import Mark from "@/components/Mark.astro";
 
 const navItems = [
   { label: "Work", href: "#work" },
@@ -7,15 +7,12 @@ const navItems = [
   { label: "Notes", href: "#notes" },
   { label: "About", href: "#about" },
 ];
-const inks = careerEntries.toReversed().map(({ ink }) => ink);
 ---
 
 <header class="site-header">
   <nav class="shell bar" aria-label="Primary navigation">
-    <a class="mark" href="#top" aria-label="Daniel Villalobos, back to top">
-      {inks.map((ink) => (
-        <span data-ink={ink}></span>
-      ))}
+    <a class="home" href="#top" aria-label="Daniel Villalobos, back to top">
+      <Mark />
     </a>
     <div class="desktop-links">
       {navItems.map((item) => (
@@ -130,17 +127,10 @@ const inks = careerEntries.toReversed().map(({ ink }) => ink);
     align-items: center;
     justify-content: space-between;
   }
-  .mark {
+  .home {
     display: flex;
-    width: 2.75rem;
-    height: 2.75rem;
+    min-height: 2.75rem;
     align-items: center;
-    gap: 2px;
-  }
-  .mark span {
-    flex: 1;
-    height: 1.75rem;
-    background: var(--plate);
   }
   .desktop-links {
     display: flex;

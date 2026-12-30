@@ -1,3 +1,19 @@
+---
+title: "Flappy-Ball RL"
+description: "Neural agents learning a tiny game through evolution, one chaotic generation at a time."
+featured: true
+order: 60
+year: 2026
+category: "Experiment"
+tags: [React, Canvas, Reinforcement learning]
+ink: "blue"
+rule: "Every line is one agent flying blind. Most hit a pipe. The yellow one learned."
+image: "/projects/flappy/swarm.webp"
+imageAlt: "A swarm of yellow agents squeezing through the gap between two green pipes"
+href: "https://github.com/ponytojas/Flappy-Ball-RL"
+cta: "View repository"
+---
+
 import { ImageWithModal } from '@/components/ImageWithModal/ImageWithModal';
 import { LinkArrow } from '@/components/LinkArrow/LinkArrow';
 
@@ -7,103 +23,88 @@ It started as a curiosity about how simple networks can discover control policie
 
 ### Purpose and Overview
 
-The project showcases **population-based learning** with **genetic algorithms** and alternatives (ES, DE, PSO).
-Agents read a compact game state and decide **when to jump**. Fitness is based on survival and pipe passing, with shaping terms that encourage smooth flight and robustness.
-
-<div className='flex flex-col justify-center items-center my-8'>
-  <ImageWithModal
-    src="/projects/flappy/main.gif"
-    alt="Intro: multiple agents flying through pipes, with an overlay showing generation, best fitness, and population charts"
-    width={850}
-    height={360}
-    modalClassName="rounded-xl"
-    priority
-  />
-  <span className="text-sm text-gray-500 dark:text-gray-400">Training viewport with live stats</span>
-</div>
+Small neural networks learn to fly between pipes by evolution, live in the browser.
+Watch a population climb **ten levels**, look inside the network that is flying, race four algorithms, and play against any generation.
 
 ### Key Features
 
-- **Population Training:** 50-500 agents evolve in parallel
-- **Real-time Visualization:** See improvement across generations
-- **Interactive Controls:** Tune physics, NN, and evolution at runtime
-- **Live Analytics:** Fitness trends, generation stats, best agent playback
-- **Persistence:** Save and load top genomes
-- **Deterministic Mode:** Seeded RNG for reproducible runs
+- **Population training:** every agent flies 3 new courses of 20 pipes per generation, so it cannot memorise them
+- **Ten levels:** gaps get narrower and flight faster, then the pipes start to move
+- **Watch and Play:** follow the champion or fly against any generation
+- **Decision map:** see where the network would jump
+- **Champions:** saved in the browser, exported as JSON or shared as a link that holds the whole network
+- **Reproducible runs:** the same seed and settings always give the same training, at any speed
+
+<div className='flex flex-col justify-center items-center my-8'>
+  <ImageWithModal
+    src="/projects/flappy/decision-map.webp"
+    alt="The course with a yellow area marking where the outlined agent would jump"
+    width={1920}
+    height={850}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">Decision map: yellow marks where the agent would jump</span>
+</div>
 
 ### What's Inside the AI
 
 **Neural Network**
-- Inputs: position/velocity, next gap info, distance to ceiling/ground (6-8 features)
-- Hidden layers: `8 → 4` with `tanh`
-- Output: `sigmoid` → jump probability
+- Inputs: height to the gap, fall speed, distance to the pipe, own height and gap speed
+- Hidden layer: 4 `tanh` neurons
+- Output: the agent jumps when it is above zero
+- 29 weights in total
+
+<div className='flex flex-col justify-center items-center my-8'>
+  <ImageWithModal
+    src="/projects/flappy/network.webp"
+    alt="Network diagram with five inputs, four neurons and one output, next to the sum behind the decision"
+    width={1920}
+    height={640}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">The network of the agent that is flying</span>
+</div>
 
 **Learning Algorithms**
-- **Genetic Algorithm (default):** tournament selection, uniform crossover (~70%), adaptive mutation, elite preservation, wider weight bounds `[-5, 5]`
-- **Evolution Strategy (μ+λ):** self-adaptive mutation for fine-tuning
-- **Differential Evolution:** diversity-aware exploration for continuous params
-- **Particle Swarm:** quick convergence via velocity + global/personal bests
+- **Genetic algorithm:** keeps the top 5%, mixes tournament winners and mutates some weights
+- **Evolution strategy:** keeps the top 20% and fills up with mutated copies
+- **Differential evolution:** challenges half the agents with blends of others
+- **Particle swarm:** moves each agent towards its own best network and the best one in the swarm
+
+All four fly the same number of agents on the same courses, so a race between them is fair.
 
 <div className='flex flex-col justify-center items-center my-8'>
   <ImageWithModal
-    src="/projects/flappy/controls.webp"
-    alt="Control panel UI with algorithm selector, population size, mutation parameters, and physics sliders"
-    width={700}
-    height={360}
-    modalClassName="rounded-xl"
+    src="/projects/flappy/race.webp"
+    alt="Chart of levels passed per generation by the four algorithms, all reaching level ten"
+    width={1920}
+    height={471}
   />
-  <span className="text-sm text-gray-500 dark:text-gray-400">Algorithm and physics controls</span>
+  <span className="text-sm text-gray-500 dark:text-gray-400">The four algorithms racing to level 10</span>
 </div>
 
-### Game Mechanics
+### How Agents Are Judged
 
-- **Physics:** gravity + impulse jump; terminal velocity
-- **Pipes:** constant gap size, smooth random vertical drift, fixed spacing
-- **Fitness:** survival distance + gap-centering bonus + pipe-pass reward - movement penalty
-- **Determinism:** procedural generation seeded for consistency
-
-<div className='flex flex-col justify-center items-center my-8'>
-  <ImageWithModal
-    src="/projects/flappy/charts.webp"
-    alt="Fitness charts over time showing best, mean, and diversity metrics"
-    width={700}
-    height={360}
-    modalClassName="rounded-xl"
-  />
-  <span className="text-sm text-gray-500 dark:text-gray-400">Live training metrics</span>
-</div>
+- **Fitness:** pipes cleared, plus partial credit for progress and for how close the crash was to the gap
+- **Champion:** the best agent of each generation flies 20 test courses that are never used for training
+- **Moving up:** the best agent has to average 45 of 50 test pipes
 
 ### Technology Stack
 
-- **React 19** + **TypeScript** (UI and state)
-- **Vite** (build and dev)
-- **Canvas 2D API** (rendering at 60 FPS)
-- **Vitest** (tests)
-- **Zero external ML deps** (custom NN, GA/ES/DE/PSO, RNG, math)
-
-### Architecture at a Glance
-
-- `game/nn.ts` — forward pass and genome ops
-- `game/evolve.ts` — genetic algorithm core
-- `game/world.ts` — physics, collisions, procedural pipes
-- `game/sim.ts` — training loop, generation orchestration
-- `game/render.ts` — canvas rendering and culling
+- **React 19** + **TypeScript** and **Vite**
+- **Canvas 2D** for the game, a **Web Worker** for training
+- **Vitest**, including tests that train every algorithm
+- No machine learning libraries
 
 ### Getting Started
 
-**Prerequisites**
-- Node.js 18+
-- `pnpm` (recommended) or `npm`
+Needs Node.js 24.15 or newer and `pnpm`.
 
-**Install and Run**
 ```bash
 git clone git@github.com:ponytojas/Flappy-Ball-RL.git
-cd flappy-ball-rl
+cd Flappy-Ball-RL
 pnpm install
-pnpm dev      # open http://localhost:5173
-pnpm test     # run unit tests
-pnpm build    # production build
+pnpm dev      # development server
+pnpm check    # format, lint, types, build and tests
 ```
 
 ### Live Demo
-You can play around with it <LinkArrow url="https://flappy-ball.ponytojas.dev/" inline={true} text="here" />.
+You can play around with it <LinkArrow url="https://flappy.ponytojas.dev/" inline={true} text="here" />.

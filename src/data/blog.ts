@@ -1,5 +1,6 @@
 import PostDontKnow from "@/content/notes/dont-know-how-many-screws.mdx";
 import PostEverythingPossible from "@/content/notes/everything-possible-doesnt-mean-everything-right.mdx";
+import type { Ink } from "@/data/site";
 
 type MdxComponent = (...args: any[]) => any;
 
@@ -10,6 +11,9 @@ export type BlogPost = {
   excerpt: string;
   readTime: string;
   tags?: string[];
+  ink: Ink;
+  /** The drawing rule behind the print in NotePrint.astro, in one sentence. */
+  rule: string;
   Component: MdxComponent;
 };
 
@@ -23,6 +27,8 @@ export const blogPosts: BlogPost[] = [
     excerpt: "When having data doesn't mean understanding anything",
     readTime: "4 min read",
     tags: ["Product", "Data", "BI"],
+    ink: "yellow",
+    rule: "The same screws, counted by four departments.",
     Component: asComponent(PostDontKnow),
   },
   {
@@ -33,6 +39,8 @@ export const blogPosts: BlogPost[] = [
       "Stop asking “what should we add next?” and start asking “what for?”, because every new feature brings new support… and sometimes it doesn't even bring real usage.",
     readTime: "5 min read",
     tags: ["Product", "Engineering", "Build"],
+    ink: "green",
+    rule: "Everything here was shipped. The solid ones get used.",
     Component: asComponent(PostEverythingPossible),
   },
 ];
