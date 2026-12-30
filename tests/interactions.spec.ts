@@ -27,10 +27,28 @@ test("the image viewer moves, closes and returns focus", async ({ page }) => {
   await expect(page.locator("[data-count]")).toHaveText(/^1 \//);
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("[data-count]")).toHaveText(/^2 \//);
+  // Quick presses are not lost while an image is still moving.
+  await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("[data-count]")).toHaveText(/^2 \//);
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("[data-count]")).toHaveText(/^1 \//);
   await page.keyboard.press("Escape");
   await expect(viewer).toBeHidden();
   await expect(cover).toBeFocused();
+});
+
+test("presses past the last image are forgotten", async ({ page }) => {
+  await page.goto("/work/shiori/");
+  await page.locator(".case-cover").click();
+  const count = page.locator("[data-count]");
+  const total = Number((await count.textContent())!.split("/")[1]);
+  for (let press = 0; press < total + 3; press++) await page.keyboard.press("ArrowRight");
+  await expect(count).toHaveText(`${total} / ${total}`);
+  await page.keyboard.press("ArrowLeft");
+  await expect(count).toHaveText(`${total - 1} / ${total}`);
+  await page.waitForTimeout(600);
+  await expect(count).toHaveText(`${total - 1} / ${total}`);
 });
 
 test("client navigation keeps the viewer working", async ({ page }) => {
