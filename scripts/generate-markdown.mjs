@@ -5,6 +5,8 @@ import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 
 const output = "dist";
+// Pages whose title is outside <main>, by section.
+const contentOf = { work: ".case-hero, .case-main", notes: ".note-hero, .rule, .note-content" };
 const routes = [""];
 for (const section of ["work", "notes"]) {
   for (const entry of await readdir(join(output, section), { withFileTypes: true })) {
@@ -18,7 +20,7 @@ for (const route of routes) {
   const html = await readFile(join(output, route, "index.html"), "utf8");
   const $ = load(html);
   const canonical = $('link[rel="canonical"]').attr("href");
-  const selection = route.startsWith("work/") ? $(".case-hero, .case-main") : $("main");
+  const selection = $(contentOf[route.split("/")[0]] ?? "main");
   selection.find("script, style, nav, [aria-hidden=true], button:not(:has(img)), svg").remove();
   selection
     .find("h1[aria-label]")

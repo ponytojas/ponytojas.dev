@@ -1,4 +1,5 @@
 ---
+import { screwHeads } from "@/components/ui/NoteBreak";
 import type { Ink } from "@/data/site";
 
 // One print per note, 1600 × 840. The rule that draws it is in data/blog.ts.
@@ -11,19 +12,21 @@ const { slug, ink } = Astro.props;
 const noise = (n: number) => Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1;
 
 // Screws: the same 32, but each department has its own head and its own count.
-const departments = [
-  { head: "slot", missing: [13] },
-  { head: "cross", missing: [] },
-  { head: "hex", missing: [6, 21, 30] },
-  { head: "square", missing: [9, 26] },
-].map(({ head, missing }, column) => ({
+const departments = (
+  [
+    { head: "slot", missing: [13] },
+    { head: "cross", missing: [] },
+    { head: "hex", missing: [6, 21, 30] },
+    { head: "square", missing: [9, 26] },
+  ] as const
+).map(({ head, missing }, column) => ({
   head,
   x: column * 400,
   screws: Array.from({ length: 32 }, (_, i) => ({
     x: 74 + (i % 4) * 84,
     y: 126 + Math.floor(i / 4) * 84,
     turn: Math.round(noise(i + 1 + column * 40) * 180),
-    found: !missing.includes(i),
+    found: !(missing as readonly number[]).includes(i),
   })).filter(({ found }) => found),
 }));
 
@@ -68,12 +71,7 @@ for (let at = 0; at < columns * rows; at++) {
         {screws.map((screw) => (
           <g transform={`translate(${screw.x} ${screw.y}) rotate(${screw.turn})`}>
             <circle class="ink" r="33" />
-            {head === "slot" && <rect class="ground" x="-34" y="-4.5" width="68" height="9" />}
-            {head === "cross" && (
-              <path class="ground" d="M-4.5-20h9v15.5h15.5v9h-15.5v15.5h-9v-15.5h-15.5v-9h15.5z" />
-            )}
-            {head === "hex" && <path class="ground" d="M17 0 8.5 14.7h-17L-17 0l8.5-14.7h17z" />}
-            {head === "square" && <rect class="ground" x="-12" y="-12" width="24" height="24" />}
+            <path class="ground" d={screwHeads[head]} />
           </g>
         ))}
       </g>

@@ -5,20 +5,23 @@ import { getAllBlogPosts, type BlogPost } from "@/data/blog";
 import { formatDate } from "@/lib/formatDate";
 import { smartQuotes } from "@/lib/typography";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import { noteBreaks } from "@/components/ui/NoteBreak";
+import { inkColor } from "@/data/site";
 import { personSchema } from "@/lib/structuredData";
 
 export function getStaticPaths() {
-  return getAllBlogPosts().map((post) => ({
+  return getAllBlogPosts().map((post, index, all) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, nextPost: all[(index + 1) % all.length] },
   }));
 }
 
 interface Props {
   post: BlogPost;
+  nextPost: BlogPost;
 }
 
-const { post } = Astro.props;
+const { post, nextPost } = Astro.props;
 const { Component } = post;
 const site = Astro.site!;
 const structuredData = {
@@ -43,29 +46,37 @@ const structuredData = {
   title={`${post.title} — Daniel Villalobos`}
   description={post.excerpt}
   structuredData={structuredData}
+  themeColor={inkColor[post.ink]}
 >
-  <nav class="note-nav shell" aria-label="Note navigation">
-    <a href="/">Daniel Villalobos</a>
-    <a href="/#notes">All notes</a>
-  </nav>
+  <header class="note-header" data-ink={post.ink}>
+    <nav class="note-nav shell" aria-label="Note navigation">
+      <a href="/">Daniel Villalobos</a>
+      <a href="/#notes">All notes</a>
+    </nav>
+    <div class="note-hero shell">
+      <h1>{smartQuotes(post.title)}</h1>
+      <div class="summary">
+        <p class="excerpt">{smartQuotes(post.excerpt)}</p>
+        <p class="small">
+          {formatDate(post.date)}, {post.readTime}
+        </p>
+      </div>
+    </div>
+    <NotePrint slug={post.slug} ink={post.ink} />
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <header class="note-hero shell">
-      <h1>{smartQuotes(post.title)}</h1>
-      <p class="excerpt">{smartQuotes(post.excerpt)}</p>
-      <p class="small muted">
-        {formatDate(post.date)}, {post.readTime}
-      </p>
-    </header>
-
-    <figure class="note-print shell">
-      <NotePrint slug={post.slug} ink={post.ink} />
-      <figcaption class="small muted">{post.rule}</figcaption>
-    </figure>
-
-    <article class="note-content shell prose">
-      <Component components={{ pre: CodeBlock }} />
+    <p class="rule shell small muted">{post.rule}</p>
+    <article class="note-content shell" data-ink={post.ink}>
+      <Component components={{ pre: CodeBlock, hr: noteBreaks[post.slug] ?? "hr" }} />
     </article>
+
+    <a class="next-note" data-ink={nextPost.ink} href={`/notes/${nextPost.slug}`}>
+      <span class="shell">
+        <span class="small">Next note</span>
+        <strong>{smartQuotes(nextPost.title)}</strong>
+      </span>
+    </a>
   </main>
 
   <footer class="note-footer shell small">
@@ -77,12 +88,19 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  .note-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--plate);
+    color: var(--on-plate);
+  }
+  .note-header :global(:focus-visible) {
+    outline-color: var(--on-plate);
+  }
   .note-nav {
     display: flex;
-    min-height: calc(var(--header) + env(safe-area-inset-top, 0px));
+    min-height: var(--header);
     align-items: center;
     justify-content: space-between;
-    padding-top: env(safe-area-inset-top, 0px);
   }
   .note-nav a {
     display: inline-flex;
@@ -100,7 +118,11 @@ const structuredData = {
   }
 
   .note-hero {
-    padding-block: clamp(var(--s12), 7vw, 7rem) var(--s16);
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    gap: var(--s8) var(--gap);
+    padding-block: clamp(var(--s12), 6vw, 6rem) var(--s8);
   }
   h1 {
     max-width: 16ch;
@@ -110,47 +132,104 @@ const structuredData = {
     line-height: 0.96;
   }
   .excerpt {
-    max-width: 40ch;
-    margin: var(--s8) 0 var(--s4);
+    margin-bottom: var(--s4);
     font-size: var(--text-l);
-    line-height: 1.3;
-  }
-
-  .note-print {
-    margin-block: 0 var(--s16);
-  }
-  figcaption {
-    margin-top: var(--s3);
-  }
-
-  .note-content {
-    --tw-prose-body: var(--ink);
-    --tw-prose-headings: var(--ink);
-    --tw-prose-links: var(--ink);
-    --tw-prose-bold: var(--ink);
-    --tw-prose-counters: var(--muted);
-    --tw-prose-bullets: var(--ink);
-    --tw-prose-hr: var(--line);
-    --tw-prose-quotes: var(--ink);
-    --tw-prose-quote-borders: var(--ink);
-    --tw-prose-code: var(--ink);
-    --tw-prose-pre-code: var(--ink);
-    --tw-prose-pre-bg: var(--tint);
-    max-width: calc(42rem + var(--gutter-left) + var(--gutter-right));
-    padding-bottom: var(--section);
-    font-size: var(--text-m);
-    line-height: 1.6;
-  }
-  .note-content :global(blockquote) {
-    border-left-width: 4px;
-    font-size: var(--text-l);
-    font-style: normal;
-    font-weight: 600;
     line-height: 1.25;
   }
-  .note-content :global(blockquote p)::before,
-  .note-content :global(blockquote p)::after {
-    content: none;
+  .rule {
+    padding-block: var(--s3) var(--s16);
+  }
+
+  /* The text keeps one narrow column; key sentences and pauses break out of it. */
+  .note-content {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    padding-bottom: var(--section);
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+  .note-content :global(> *) {
+    grid-column: 2;
+    max-width: 36em;
+    margin: 0 0 1.25em;
+  }
+  .note-content :global(strong) {
+    font-weight: 650;
+  }
+  .note-content :global(> blockquote) {
+    grid-column: 1 / -1;
+    max-width: 21ch;
+    margin-block: 0.7em 0.9em;
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .note-content :global(> blockquote:first-child) {
+    margin-top: 0;
+  }
+  .note-content :global(> blockquote:first-child + p),
+  .note-content :global(> p:first-child) {
+    font-size: var(--text-l);
+    line-height: 1.35;
+  }
+
+  .note-content :global(> .note-break) {
+    width: auto;
+    height: 2.75rem;
+    margin-block: var(--s8) calc(var(--s8) + 1.25em);
+    justify-self: start;
+    overflow: visible;
+  }
+  .note-content :global([data-loses] circle) {
+    fill: var(--ink);
+  }
+  .note-content :global([data-loses] path) {
+    fill: var(--paper);
+  }
+  .note-content :global([data-loses]:nth-of-type(1) g:nth-child(n + 4)),
+  .note-content :global([data-loses]:nth-of-type(2) g:nth-child(n + 3)),
+  .note-content :global([data-loses]:nth-of-type(n + 3) g:nth-child(n + 2)) {
+    display: none;
+  }
+  .note-content :global([data-piles] rect) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .note-content :global([data-piles] g:first-child rect) {
+    fill: var(--ink);
+  }
+  .note-content :global([data-piles]:nth-of-type(1) g:nth-child(n + 3)),
+  .note-content :global([data-piles]:nth-of-type(2) g:nth-child(n + 5)) {
+    display: none;
+  }
+
+  .next-note {
+    display: block;
+    padding-block: var(--s12);
+    background: var(--plate);
+    color: var(--on-plate);
+  }
+  .next-note .shell {
+    display: block;
+  }
+  .next-note strong {
+    display: block;
+    max-width: 24ch;
+    margin-top: var(--s2);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  @media (hover: hover) {
+    .next-note:hover strong {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 0.12em;
+    }
   }
 
   .note-footer {
@@ -160,5 +239,21 @@ const structuredData = {
     justify-content: space-between;
     gap: var(--s2) var(--s8);
     padding-block: var(--s6);
+  }
+
+  @media (max-width: 800px) {
+    .note-hero,
+    .note-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .note-content {
+      font-size: var(--text-m);
+    }
+    .note-content :global(> *) {
+      grid-column: 1;
+    }
+    .note-content :global(> .note-break) {
+      height: 2rem;
+    }
   }
 </style>
