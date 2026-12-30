@@ -50,6 +50,7 @@ To add or change a project, note or job, follow `.claude/skills/manage-portfolio
 - Scripts must start on `astro:page-load`: `ClientRouter` replaces pages without a reload.
 - An Nginx `location` with its own `error_page` or `add_header` loses the ones it would inherit.
 - TypeScript stays on 6: `@astrojs/check` does not support 7 yet. `pnpm-workspace.yaml` explains the other pins.
+- Cloudflare keeps files from `public/` for four hours. Give a replaced image a new name, or visitors keep seeing the old one.
 - Emulated phones do not show Safari's toolbar or real touch. Say so when a change needs a physical iPhone.
 
 ## Releases
