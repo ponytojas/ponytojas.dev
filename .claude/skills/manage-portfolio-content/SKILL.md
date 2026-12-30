@@ -23,6 +23,7 @@ One file, `src/content/projects/<slug>.mdx`, holds everything. The file name is 
 
 1. Write the body in `src/content/notes/<slug>.mdx`, without the title.
 2. Register it in `src/data/blog.ts` with the same `slug`, an ISO `date`, an `excerpt` and a `readTime`. Notes sort by date.
+3. Give it an `ink` and a `rule`, and draw that rule in `src/components/NotePrint.astro`. It must come from the argument of the text. Show it to the owner before you publish.
 
 ## Career entry
 

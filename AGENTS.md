@@ -27,6 +27,7 @@ Tests run against `dist`, so build first. Run `pnpm check` before you push.
 | `src/data/site.ts`                                    | Career entries, inks                                                                    |
 | `src/content/experiences`, `src/content/publications` | Longer texts that no page renders. The visible career text is in `site.ts`              |
 | `src/components/ProjectPrint.astro`                   | One SVG print per project                                                               |
+| `src/components/NotePrint.astro`                      | One wide SVG print per note, drawn from the `rule` in `blog.ts`                         |
 | `src/lib/viewer.ts`                                   | Image viewer: swipe, pinch, zoom, keyboard                                              |
 | `src/data/letterforms.ts`                             | Generated outlines of the hero letters. Do not edit by hand                             |
 | `src/styles/tokens.css`                               | Colours, type scale, spacing. Use these variables, not literal values                   |
