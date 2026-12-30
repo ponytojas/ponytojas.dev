@@ -1,162 +1,114 @@
 ---
-import ExperienceItem from "@/components/ExperienceItem.astro";
 import { careerEntries } from "@/data/site";
 ---
 
-<section class="experience-section" id="experience">
+<section class="section" id="experience">
   <div class="shell">
-    <div class="experience-heading" data-reveal>
-      <p class="section-kicker">Experience · 2017–Now</p>
-      <h2 class="display-heading">
-        Nine years<br />in the <span class="serif-accent">making.</span>
-      </h2>
+    <h2>Nine years in the making.</h2>
+
+    <div class="stages">
+      {careerEntries.map((item, index) => (
+        <details id={`career-${item.slug}`} name="career" open={index === 0} data-ink={item.ink}>
+          <summary>
+            <span class="bar" aria-hidden="true"></span>
+            <span class="company">{item.company}</span>
+            <span class="role">{item.role.replace(" · ", ", ")}</span>
+            <span class="time">{item.time}</span>
+          </summary>
+          <div class="fold">
+            <div class="detail">
+              <p>{item.summary}</p>
+              <p class="small muted">{item.tags.join(", ")}</p>
+              <a class="link small" href={item.website} target="_blank" rel="noreferrer">Visit {item.company}</a>
+            </div>
+          </div>
+        </details>
+      ))}
     </div>
 
-    <div class="experience-list" data-accordion>
-      {
-        careerEntries.map((item, index) => (
-          <ExperienceItem item={item} index={index} expanded={index === 0} />
-        ))
-      }
-    </div>
-
-    <a
-      class="publication"
-      href="https://ieeexplore.ieee.org/abstract/document/10796909"
-      target="_blank"
-      rel="noreferrer"
-      data-reveal
-    >
-      <span class="publication-label">Published Article · IEEE · Dec 2024</span>
-      <strong
-        >Evaluating V2X communications in the CARLA simulator for collaborative
-        planning</strong
-      >
-      <span class="publication-arrow" aria-hidden="true">↗</span>
-    </a>
+    <p class="publication">
+      Also published:{" "}
+      <a class="link" href="https://ieeexplore.ieee.org/abstract/document/10796909" target="_blank" rel="noreferrer">Evaluating V2X communications in the CARLA simulator for collaborative planning</a>
+      <span class="muted">IEEE, December 2024</span>
+    </p>
   </div>
 </section>
 
-
+<script>
+  // The hero links point at these entries: open the one being visited. It opens
+  // without animation, so the page height is final before the scroll starts.
+  const openStage = (hash: string) => {
+    const stage = hash.startsWith("#career-") && document.getElementById(hash.slice(1));
+    if (!(stage instanceof HTMLDetailsElement) || stage.open) return;
+    const list = stage.parentElement!;
+    list.dataset.instant = "";
+    stage.open = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => delete list.dataset.instant));
+  };
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("[data-career-link]");
+    if (link) openStage(link.hash);
+  }, { capture: true });
+  document.addEventListener("astro:page-load", () => openStage(location.hash));
+</script>
 
 <style>
-  .experience-section {
-    padding: var(--section-space) 0;
-    background: var(--cream);
-  }
-
-  .experience-heading {
+  details { position: relative; border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary, .detail {
     display: grid;
-    align-items: start;
-    grid-template-columns: minmax(12rem, 1fr) 3fr;
-    gap: 2rem;
-    margin-bottom: clamp(3.5rem, 8vw, 7rem);
+    grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 5fr) 8rem;
+    column-gap: var(--gap);
   }
+  summary { align-items: center; padding-block: var(--s4); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
 
-  .experience-heading .section-kicker {
-    color: var(--orange-dark);
-  }
-  .experience-heading h2 {
-    max-width: 10ch;
-  }
-
-  .experience-heading .serif-accent {
-    color: var(--blue);
-    font-style: italic;
-  }
-
-  .experience-list {
-    border-top: 1px solid var(--ink);
-  }
-
-  .publication {
-    position: relative;
-    display: grid;
-    align-items: end;
-    grid-template-columns: 1fr 2.5fr auto;
-    gap: 2rem;
-    margin-top: clamp(3rem, 7vw, 7rem);
-    padding: clamp(1.5rem, 3vw, 3rem);
-    background: var(--blue);
-    color: var(--cream);
-    overflow: hidden;
-  }
-
-  .publication::before {
+  /* The bar belongs to the whole entry, so it grows as the entry unfolds. */
+  .bar {
+    --thin: 0.75rem;
+    --full: 2.5rem;
     position: absolute;
-    width: 12rem;
-    height: 12rem;
-    right: -6rem;
-    bottom: -8rem;
-    border: 1px solid var(--cream);
-    border-radius: 50%;
-    content: "";
-    opacity: 0.35;
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    top: var(--s4);
+    bottom: var(--s4);
+    left: 0;
+    width: var(--thin);
+    background: var(--plate);
+    transition: width 280ms var(--ease);
+  }
+  [open] .bar { width: var(--full); }
+  @media (hover: hover) and (pointer: fine) { summary:hover .bar { width: var(--full); } }
+
+  .company { grid-column: 2; font-size: var(--text-l); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .role, .time { font-size: var(--text-s); line-height: 1.35; }
+  .time { text-align: right; font-variant-numeric: tabular-nums; }
+  .detail { padding-block: var(--s2) var(--s8); }
+  .detail > * { grid-column: 2 / 4; max-width: 62ch; }
+  .detail .small { margin-top: var(--s3); }
+  .detail .link { justify-self: start; }
+
+  /* Unfolding. Browsers without ::details-content open and close at once. */
+  details::details-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 220ms var(--ease), opacity 120ms ease-out, content-visibility 220ms allow-discrete;
+  }
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 320ms var(--ease), opacity 240ms ease-out 60ms, content-visibility 320ms allow-discrete;
+  }
+  .fold { min-height: 0; overflow: hidden; }
+  [data-instant] details::details-content, [data-instant] .bar { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content, details[open]::details-content { transition: none; }
   }
 
-  .publication:hover::before {
-    transform: scale(1.6);
-  }
-
-  .publication-label {
-    font-size: 0.62rem;
-    line-height: 1.6;
-    text-transform: uppercase;
-  }
-
-  .publication strong {
-    max-width: 28ch;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3.2vw, 3.2rem);
-    letter-spacing: -0.045em;
-    line-height: 0.96;
-    text-transform: uppercase;
-  }
-
-  .publication-arrow {
-    position: relative;
-    z-index: 1;
-    font-size: 2rem;
-    transition: transform 180ms ease;
-  }
-
-  .publication:hover .publication-arrow {
-    transform: translate(0.35rem, -0.35rem);
-  }
-
-  @media (max-width: 850px) {
-    .experience-heading {
-      display: block;
-    }
-    .experience-heading h2 {
-      margin-top: 2rem;
-    }
-
-    .publication {
-      grid-template-columns: 1fr auto;
-    }
-
-    .publication strong {
-      grid-row: 2;
-      grid-column: 1;
-    }
-
-    .publication-arrow {
-      grid-row: 2;
-      grid-column: 2;
-    }
-  }
-
-  @media (max-width: 550px) {
-    .experience-section {
-      padding-block: 5.5rem;
-    }
-    .experience-heading {
-      margin-bottom: 3rem;
-    }
-    .publication {
-      gap: 1rem;
-    }
+  .publication { max-width: 62ch; margin-top: var(--s12); }
+  @media (max-width: 800px) {
+    summary, .detail { grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: var(--s3); }
+    .bar { --thin: 0.625rem; --full: 1.5rem; }
+    .role { grid-column: 2 / 4; grid-row: 2; margin-top: var(--s1); color: var(--muted); }
   }
 </style>

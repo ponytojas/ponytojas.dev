@@ -1,0 +1,13 @@
+---
+import { capHeight, condensedLetterforms, letterforms } from "@/data/letterforms";
+
+interface Props {
+  char: string;
+  condensed?: boolean;
+}
+
+const { char, condensed = false } = Astro.props;
+const { width, path } = (condensed ? condensedLetterforms : letterforms)[char];
+---
+
+<svg viewBox={`0 0 ${width} ${capHeight}`} overflow="visible" aria-hidden="true"><path d={path} fill="currentColor"></path></svg>

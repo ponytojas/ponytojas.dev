@@ -38,6 +38,6 @@ export const ImageWithModal: React.FC<ImageWithModalProps> = ({
       loading={priority ? "eager" : "lazy"}
       decoding="async"
     />
-    <span className="case-image-action" aria-hidden="true">Zoom image +</span>
+    <span className="expand" aria-hidden="true" />
   </button>
 );

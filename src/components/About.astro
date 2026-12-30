@@ -2,286 +2,41 @@
 import { engineeringPrinciples } from "@/data/site";
 ---
 
-<section class="about-section" id="about">
-  <div class="shell about-grid">
-    <div class="about-copy" data-reveal>
-      <p class="section-kicker">About · Human, mostly</p>
-      <h2 class="display-heading">
-        Pragmatic<br /><span class="serif-accent">by design.</span>
-      </h2>
-
-      <p class="about-intro">
-        I&apos;m Daniel, a senior software engineer in Spain. I treat
-        architecture as a living system. I focus on how things communicate,
-        change and fail without taking everything down.
-      </p>
-
-      <div class="principles" aria-label="Engineering principles">
-        {
-          engineeringPrinciples.map((principle) => (
-            <article class="principle-card">
-              <span>{principle.number}</span>
-              <strong>{principle.title}</strong>
-              <p>{principle.detail}</p>
-            </article>
-          ))
-        }
+<section class="section" id="about">
+  <div class="shell">
+    <h2>Pragmatic by design.</h2>
+    <div class="layout">
+      <div class="copy">
+        <p class="intro">
+          I’m Daniel, a senior software engineer in Spain. I treat
+          architecture as a living system. I focus on how things communicate,
+          change and fail without taking everything down.
+        </p>
+        <ul>
+          {engineeringPrinciples.map(({ title, detail }) => (
+            <li><strong>{title}.</strong> {detail}</li>
+          ))}
+        </ul>
       </div>
-
-      <a
-        class="arrow-link"
-        href="/cv-danielVillalobos.pdf"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Read my CV <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-
-    <div class="about-visual" data-reveal>
-      <div class="portrait-card portrait-main">
-        <img
-          src="/juno-min/photo5.webp"
-          alt="Juno, Daniel's lop-eared rabbit"
-          loading="lazy"
-        />
-      </div>
-      <div class="portrait-card portrait-small">
-        <img
-          src="/otis-min/photo1.webp"
-          alt="Otis, Daniel's white rabbit, resting beside his hay tray"
-          loading="lazy"
-        />
-      </div>
-      <div class="about-stamp" aria-hidden="true">
-        <span>HOUSEHOLD</span>
-        <strong>CEOS</strong>
-        <span>JUNO + OTIS · 24/7</span>
-      </div>
-      <p class="rabbit-caption">
-        I write the software.<br />They run the household.
-      </p>
+      <figure>
+        <div class="photos">
+          <img src="/juno-min/photo5.webp" alt="Juno, Daniel's lop-eared rabbit" width="256" height="266" loading="lazy" />
+          <img src="/otis-min/photo1.webp" alt="Otis, Daniel's white rabbit, resting beside his hay tray" width="256" height="236" loading="lazy" />
+        </div>
+        <figcaption class="small">Juno and Otis, the CEOs. I write the software. They run the household.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <style>
-  .about-section {
-    padding: var(--section-space) 0;
-    color: var(--ink);
-    background: var(--orange);
-    overflow: hidden;
-  }
-
-  .about-grid {
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 1.05fr) minmax(25rem, 0.95fr);
-    gap: clamp(3rem, 8vw, 9rem);
-  }
-
-  .about-copy .section-kicker {
-    margin-bottom: clamp(2rem, 5vw, 5rem);
-    color: var(--ink);
-  }
-
-  .about-copy h2 {
-    max-width: 9ch;
-  }
-
-  .about-copy .serif-accent {
-    color: var(--cream);
-    font-style: italic;
-  }
-
-  .about-intro {
-    max-width: 54ch;
-    margin: clamp(2.5rem, 5vw, 5rem) 0 2rem;
-    font-size: 0.92rem;
-    line-height: 1.75;
-  }
-
-  .principles {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-bottom: 2.5rem;
-    border-top: 1px solid currentColor;
-    border-left: 1px solid currentColor;
-  }
-
-  .principle-card {
-    display: flex;
-    min-height: 9rem;
-    padding: 0.9rem;
-    flex-direction: column;
-    border-right: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
-    transition:
-      color 220ms ease,
-      background 220ms ease,
-      transform 220ms ease;
-  }
-
-  .principle-card:hover {
-    color: var(--ink);
-    background: var(--acid);
-    transform: translateY(-0.35rem);
-  }
-
-  .principle-card span {
-    font-size: 0.52rem;
-  }
-
-  .principle-card strong {
-    margin-top: auto;
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 1.6vw, 1.45rem);
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-  }
-
-  .principle-card p {
-    margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.6;
-    text-transform: uppercase;
-  }
-
-  .about-visual {
-    position: relative;
-    min-height: clamp(33rem, 50vw, 46rem);
-  }
-
-  .portrait-card {
-    position: absolute;
-    overflow: hidden;
-    border: 1px solid var(--ink);
-    background: var(--cream);
-  }
-
-  .portrait-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(0.72) contrast(1.05);
-  }
-
-  .portrait-main {
-    top: 0;
-    right: 0;
-    width: 65%;
-    height: 65%;
-    transform: rotate(3deg);
-  }
-
-  .portrait-small {
-    bottom: 2rem;
-    left: 0;
-    width: 44%;
-    height: 40%;
-    transform: rotate(-5deg);
-  }
-
-  .about-stamp {
-    position: absolute;
-    right: 2%;
-    bottom: 5%;
-    display: flex;
-    width: clamp(8.5rem, 14vw, 13rem);
-    aspect-ratio: 1;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    background: var(--acid);
-    color: var(--ink);
-    font-size: 0.52rem;
-    text-align: center;
-    transform: rotate(8deg);
-  }
-
-  .about-stamp strong {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 3.6rem);
-    letter-spacing: -0.08em;
-    line-height: 0.9;
-  }
-
-  .rabbit-caption {
-    position: absolute;
-    top: 20%;
-    left: 0;
-    margin: 0;
-    color: var(--ink);
-    font-size: 0.62rem;
-    line-height: 1.5;
-    text-transform: uppercase;
-    transform: rotate(-40deg) translateX(35%);
-    transform-origin: left top;
-  }
-
-  @media (max-width: 900px) {
-    .about-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-visual {
-      min-height: 40rem;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .about-section {
-      padding-top: 5.5rem;
-      padding-bottom: 5rem;
-    }
-
-    .about-intro {
-      margin-block: 2.4rem 1.8rem;
-      font-size: 0.88rem;
-    }
-
-    .principles {
-      grid-template-columns: 1fr;
-      border: 0;
-      border-top: 1px solid currentColor;
-      margin-right: 0;
-    }
-
-    .principle-card {
-      display: grid;
-      grid-template-columns: 2rem minmax(0, 1fr);
-      gap: 0.4rem 0.75rem;
-      min-width: 0;
-      min-height: 0;
-      border: 0;
-      border-bottom: 1px solid currentColor;
-      padding: 1rem 0;
-    }
-    .principle-card span { grid-row: 1 / 3; padding-top: 0.2rem; font-size: 0.65rem; }
-    .principle-card strong { margin: 0; font-size: 1.2rem; line-height: 1.1; }
-    .principle-card p { grid-column: 2; font-size: 0.72rem; text-transform: none; }
-
-    .about-visual {
-      min-height: 26rem;
-    }
-
-    .portrait-main {
-      width: 65%;
-      height: 65%;
-    }
-
-    .portrait-small {
-      width: 48%;
-      height: 37%;
-    }
-
-    .about-stamp {
-      right: 1rem;
-      bottom: 1rem;
-      width: 7.5rem;
-      transform: rotate(4deg);
-    }
-  }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s12) var(--gap); }
+  .intro { max-width: 34ch; font-size: var(--text-l); letter-spacing: -0.01em; line-height: 1.3; }
+  ul { margin-top: var(--s8); }
+  li + li { margin-top: var(--s2); }
+  /* The photos are 256 px files: never show them larger. */
+  .photos { display: flex; gap: var(--s4); max-width: 33rem; }
+  img { flex: 1; min-width: 0; width: 100%; max-width: 256px; height: auto; aspect-ratio: 1; object-fit: cover; }
+  figcaption { max-width: 40ch; margin-top: var(--s3); }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
 </style>

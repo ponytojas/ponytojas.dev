@@ -1,0 +1,129 @@
+---
+import { capHeight, letterforms } from "@/data/letterforms";
+import type { Ink } from "@/data/site";
+import { simulateFlights } from "@/lib/flights";
+
+// One print per project, 800 × 1000. The subject sets the drawing rule; the
+// sentence that states it lives next to the project in data/site.ts.
+interface Props {
+  slug: string;
+  ink: Ink;
+}
+
+const { slug, ink } = Astro.props;
+
+// Shiori: read lines are worn thin, unread lines are still full.
+const lines = Array.from({ length: 23 }, (_, i) => ({
+  y: 62 + i * 39,
+  read: i < 14,
+  width: [680, 640, 680, 590, 660, 680, 430][i % 7],
+}));
+
+// Labtools: 24 hours × 30 days on a day/night cycle, with a single alert.
+const readings = Array.from({ length: 24 * 30 }, (_, i) => {
+  const hour = i % 24;
+  const day = Math.floor(i / 24);
+  const light = (1 - Math.cos(((hour - 1 + Math.sin(day / 4) * 1.6) / 24) * Math.PI * 2)) / 2;
+  return { x: 64 + hour * 29.2, y: 64 + day * 30, r: 2.5 + light * 10, alert: day === 19 && hour === 4 };
+});
+
+// MyTasks: every day keeps less ink the further it is from Friday.
+const days = ["MON", "TUE", "WED", "THU", "FRI"].map((word, i) => {
+  const gap = 45;
+  let x = 0;
+  const letters = [...word].map((char) => {
+    const at = x;
+    x += letterforms[char].width + gap;
+    return { at, path: letterforms[char].path };
+  });
+  return { letters, y: 60 + i * 180, kept: [0.5, 0.62, 0.75, 0.88, 1][i] };
+});
+const dayScale = 160 / capHeight;
+const slats = 8;
+
+// Flappy-Ball: a real, seeded run of the game drawn at build time.
+const run = simulateFlights();
+
+// DIUN: two plates per container; the outdated one has slipped.
+const containers = Array.from({ length: 12 }, (_, i) => ({
+  x: 60 + (i % 2) * 350,
+  y: 62 + Math.floor(i / 2) * 148,
+  behind: i === 7,
+}));
+---
+
+<svg class="print" data-ink={ink} viewBox="0 0 800 1000" aria-hidden="true">
+  <rect class="ground" width="800" height="1000"></rect>
+
+  {slug === "shiori" && (
+    <>
+      {lines.map(({ y, read, width }) => (
+        <rect class="paper" x="60" y={read ? y + 9 : y} width={width} height={read ? 4 : 22} />
+      ))}
+      <path class="ink" d="M500 0h150v608l-75-62-75 62z" />
+    </>
+  )}
+
+  {slug === "labtools" && readings.map(({ x, y, r, alert }) => (
+    <circle class={alert ? "alert" : "paper"} cx={x} cy={y} r={alert ? 44 : r} />
+  ))}
+  {slug === "labtools" && readings.filter(({ alert }) => alert).map(({ x, y }) => (
+    <circle class="alert" cx={x} cy={y} r="44" />
+  ))}
+
+  {slug === "my-tasks" && days.map(({ letters, y, kept }) => (
+    <g transform={`translate(60 ${y}) scale(${dayScale})`}>
+      {letters.map(({ at, path }) => <path class="ink" d={path} transform={`translate(${at} 0)`} />)}
+      {kept < 1 && Array.from({ length: slats }, (_, i) => (
+        <rect
+          class="ground"
+          x="-20"
+          y={-14 + ((i + kept) * (capHeight + 28)) / slats}
+          width="2900"
+          height={((1 - kept) * (capHeight + 28)) / slats}
+        />
+      ))}
+    </g>
+  ))}
+
+  {slug === "flappy-ball" && (
+    <>
+      {run.pipes.map(({ x, width, top, bottom }) => (
+        <>
+          <rect class="paper" x={x} y="0" width={width} height={top} />
+          <rect class="paper" x={x} y={bottom} width={width} height={1000 - bottom} />
+        </>
+      ))}
+      {run.flights.map(({ points, end }) => (
+        <>
+          <polyline class="flight" points={points} />
+          <circle class="paper" cx={end[0]} cy={end[1]} r="6" />
+        </>
+      ))}
+      <polyline class="winner" points={run.winner.points} />
+    </>
+  )}
+
+  {slug === "diun" && containers.map(({ x, y, behind }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <g transform={behind ? "translate(-42 34)" : undefined}>
+        <rect class="plate-blue" width="330" height="128" />
+      </g>
+      <rect class="frame" x="5" y="5" width="320" height="118" />
+      {Array.from({ length: 9 }, (_, i) => <line class="frame" x1={37 + i * 32} x2={37 + i * 32} y1="28" y2="100" />)}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .print { width: 100%; height: auto; }
+  .ground { fill: var(--plate); }
+  /* Prints keep their own paper and ink in both colour schemes. */
+  .paper { fill: #ffffff; }
+  .ink { fill: #111111; }
+  .alert { fill: var(--yellow); }
+  .plate-blue { fill: var(--blue); }
+  .frame { fill: none; stroke: #111111; stroke-width: 10; }
+  .flight { fill: none; stroke: #ffffff; stroke-width: 2; opacity: 0.75; }
+  .winner { fill: none; stroke: var(--yellow); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+</style>

@@ -1,0 +1,65 @@
+/* Paper, ink and six printing inks. Hand-written: this is the whole system. */
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #5c5c5c;
+  --line: #d4d4d4;
+  --tint: #f2f2f2;
+
+  /* --on-* is the readable colour on top of each ink. */
+  --red: #f8431d;
+  --on-red: #111111;
+  --green: #00734c;
+  --on-green: #ffffff;
+  --yellow: #ffc31f;
+  --on-yellow: #111111;
+  --blue: #2340dc;
+  --on-blue: #ffffff;
+  --pink: #ff9fc6;
+  --on-pink: #111111;
+  --sky: #8ed0ff;
+  --on-sky: #111111;
+
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-s: 0.9375rem;
+  --text-m: 1.125rem;
+  --text-l: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-xl: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-2xl: clamp(3rem, 1rem + 8vw, 8.5rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s12: 3rem;
+  --s16: 4rem;
+  --section: clamp(5rem, 10vw, 9rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --margin: clamp(1rem, 3.4vw, 3.5rem);
+  --header: 4rem;
+
+  --fast: 150ms;
+  --slow: 700ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121212;
+    --ink: #f4f4f4;
+    --muted: #a8a8a8;
+    --line: #3a3a3a;
+    --tint: #1e1e1e;
+  }
+}
+
+[data-ink="red"] { --plate: var(--red); --on-plate: var(--on-red); }
+[data-ink="green"] { --plate: var(--green); --on-plate: var(--on-green); }
+[data-ink="yellow"] { --plate: var(--yellow); --on-plate: var(--on-yellow); }
+[data-ink="blue"] { --plate: var(--blue); --on-plate: var(--on-blue); }
+[data-ink="pink"] { --plate: var(--pink); --on-plate: var(--on-pink); }
+[data-ink="sky"] { --plate: var(--sky); --on-plate: var(--on-sky); }
