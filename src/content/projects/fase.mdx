@@ -9,5 +9,17 @@ tags: [Swift, SwiftUI, iOS]
 ink: "blue"
 rule: "Work is thick, rest is thin, and each lasts as long as it is drawn."
 image: "/projects/fase/app.webp"
-imageAlt: "Three screens of Fase: the workout list, a running interval and a shadow boxing setup"
+imageAlt: "Three screens of Fase: the workout list, a running interval and the same workout on the Lock Screen"
 ---
+
+import { ImageWithModal } from "@/components/ImageWithModal/ImageWithModal";
+
+<div className="flex flex-col justify-center items-center my-8">
+  <ImageWithModal
+    src="/projects/fase/setup.webp"
+    alt="Setup of running intervals, setup of shadow boxing, and a workout ready to start"
+    width={1920}
+    height={1200}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">Setting up a workout</span>
+</div>

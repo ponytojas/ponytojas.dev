@@ -36,6 +36,9 @@ const large = (pairs ?? 0) * 2;
           <li data-ink={project.ink}>
             <a href={`/work/${project.slug}`}>
               <span class="bar" aria-hidden="true" />
+              <div class="cover">
+                <ProjectPrint slug={project.slug} ink={project.ink} />
+              </div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <p class="small muted">
@@ -86,7 +89,8 @@ const large = (pairs ?? 0) * 2;
     margin-top: var(--s2);
   }
 
-  /* The rest of the work, listed the way the career entries are. */
+  /* The rest of the work, listed the way the career entries are. Touch and
+     narrow screens show each print small, in place of the colour bar. */
   .others {
     margin-top: var(--section);
     border-bottom: 1px solid var(--line);
@@ -94,57 +98,83 @@ const large = (pairs ?? 0) * 2;
   .others a {
     position: relative;
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 4fr) minmax(0, 6fr) 11rem;
-    align-items: baseline;
-    column-gap: var(--gap);
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: var(--s4);
+    row-gap: var(--s1);
+    align-content: center;
     padding-block: var(--s4);
     border-top: 1px solid var(--line);
   }
   .others h3 {
-    grid-column: 2;
     margin: 0;
   }
   .others .small {
     margin: 0;
-    text-align: right;
+  }
+  .cover {
+    grid-row: 1 / 4;
+    align-self: center;
   }
   .bar {
-    position: absolute;
-    top: var(--s4);
-    bottom: var(--s4);
-    left: 0;
-    width: 0.75rem;
-    background: var(--plate);
-    transition: width 280ms var(--ease);
+    display: none;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .others a:hover .bar {
+
+  /* With a mouse, the bar widens and the whole print unfolds over the list. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1360px) {
+    .others a {
+      grid-template-columns: 2.5rem minmax(0, 4fr) minmax(0, 6fr) 11rem;
+      align-items: baseline;
+      column-gap: var(--gap);
+    }
+    .others h3 {
+      grid-column: 2;
+    }
+    .others p {
+      max-width: 38ch;
+    }
+    .others .small {
+      text-align: right;
+    }
+    .bar {
+      position: absolute;
+      top: var(--s4);
+      bottom: var(--s4);
+      left: 0;
+      display: block;
+      width: 0.75rem;
+      background: var(--plate);
+      transition: width 280ms var(--ease);
+    }
+    .cover {
+      --width: 12rem;
+      position: absolute;
+      z-index: 1;
+      top: calc(50% - var(--width) * 0.625);
+      right: calc(11rem + var(--gap));
+      width: var(--width);
+      pointer-events: none;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 200ms var(--ease);
+    }
+    .others a:is(:hover, :focus-visible) .bar {
       width: 2.5rem;
+    }
+    .others a:is(:hover, :focus-visible) .cover {
+      z-index: 2;
+      clip-path: inset(0);
+      transition-duration: 360ms;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .bar {
-      transition: none;
+    .bar,
+    .cover {
+      transition: none !important;
     }
   }
   @media (max-width: 800px) {
     .prints li,
     .prints .large {
       grid-column: 1 / -1;
-    }
-    .others a {
-      grid-template-columns: 1.5rem minmax(0, 1fr);
-      column-gap: var(--s3);
-      row-gap: var(--s1);
-    }
-    .others p {
-      grid-column: 2;
-    }
-    .others .small {
-      text-align: left;
-    }
-    .bar {
-      width: 0.625rem;
     }
   }
 </style>

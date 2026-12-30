@@ -77,15 +77,6 @@ const spread = (count: number, focus: number, length: number, gap: number) => {
 const tileColumns = spread(4, 1, 680, 18);
 const tileRows = spread(6, 2, 880, 18);
 
-// MusicBar: fourteen songs, each squeezed into the same strip.
-const songs = Array.from({ length: 14 }, (_, song) => ({
-  y: 62 + song * 63.5,
-  bars: Array.from({ length: 30 }, (_bar, i) => {
-    const wave = Math.sin(i * 0.9 + song * 2.3) * Math.sin(i * 0.23 + song) + Math.sin(i * 2.1);
-    return 6 + ((wave + 2) / 4) * 26;
-  }),
-}));
-
 // UnMetal: one picture drawn twice.
 const pixel = 44;
 const pixels = Array.from({ length: 21 * 4 }, (_, i) => i).filter(
@@ -210,17 +201,6 @@ const session = phases.map(({ work, length }) => {
       )),
     )}
 
-  {slug === "musicbar" &&
-    songs.map(({ y, bars }) => (
-      <g transform={`translate(60 ${y})`}>
-        <rect class="ink" width="680" height="46" />
-        <rect class="paper" x="7" y="7" width="32" height="32" />
-        {bars.map((height, i) => (
-          <rect class="paper" x={62 + i * 20.4} y={23 - height / 2} width="11" height={height} />
-        ))}
-      </g>
-    ))}
-
   {slug === "unmetal-native" &&
     [32, 416].map((x) => (
       <g transform={`translate(${x} 38)`}>
@@ -245,7 +225,7 @@ const session = phases.map(({ work, length }) => {
       <g transform={`translate(${60 + (i % 3) * 235} ${60 + Math.floor(i / 3) * 224})`}>
         <rect class="paper" width="210" height="208" />
         {i !== 7 && (
-          <g transform="translate(24 68) scale(0.098)">
+          <g transform="translate(24 78) scale(0.075)">
             {word.map(({ path, at }) => (
               <path class="ink" d={path} transform={`translate(${at} 0)`} />
             ))}
