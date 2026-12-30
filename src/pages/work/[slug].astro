@@ -22,8 +22,7 @@ if (!project || !detail) {
 }
 
 const currentIndex = featuredProjects.findIndex((item) => item.slug === slug);
-const nextProject =
-  featuredProjects[(currentIndex + 1) % featuredProjects.length];
+const nextProject = featuredProjects[(currentIndex + 1) % featuredProjects.length];
 const Content = detail.Content;
 ---
 
@@ -43,10 +42,14 @@ const Content = detail.Content;
         <h1>{project.title}</h1>
         <p class="lede">{project.description}</p>
         <div class="facts">
-          <p class="small">{project.category}, {project.year}</p>
+          <p class="small">
+            {project.category}, {project.year}
+          </p>
           <TagList tags={project.tags} label={`${project.title} technologies`} />
           {project.href && (
-            <a class="link small" href={project.href} target="_blank" rel="noreferrer">{project.cta}</a>
+            <a class="link small" href={project.href} target="_blank" rel="noreferrer">
+              {project.cta}
+            </a>
           )}
         </div>
       </div>
@@ -84,17 +87,32 @@ const Content = detail.Content;
   </main>
 
   <footer class="shell case-footer small">
-    <span>© <span data-year>2026</span> Daniel Villalobos</span>
-    <a class="link" href="mailto:daniel.villalobosdel@icloud.com">Discuss this project</a>
+    <span>
+      © <span data-year>2026</span> Daniel Villalobos
+    </span>
+    <a class="link" href="mailto:daniel.villalobosdel@icloud.com">
+      Discuss this project
+    </a>
   </footer>
 
   <ImageViewer ink={project.ink} />
 </BaseLayout>
 
 <style>
-  .case-header { padding-top: env(safe-area-inset-top, 0px); background: var(--plate); color: var(--on-plate); }
-  .case-header :global(:focus-visible) { outline-color: var(--on-plate); }
-  .case-nav { display: flex; min-height: var(--header); align-items: center; justify-content: space-between; }
+  .case-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--plate);
+    color: var(--on-plate);
+  }
+  .case-header :global(:focus-visible) {
+    outline-color: var(--on-plate);
+  }
+  .case-nav {
+    display: flex;
+    min-height: var(--header);
+    align-items: center;
+    justify-content: space-between;
+  }
   .case-nav a {
     display: inline-flex;
     min-height: 2.75rem;
@@ -104,27 +122,97 @@ const Content = detail.Content;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
-  @media (hover: hover) { .case-nav a:hover { text-decoration-line: underline; } }
+  @media (hover: hover) {
+    .case-nav a:hover {
+      text-decoration-line: underline;
+    }
+  }
 
-  .case-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); padding-top: var(--s8); padding-bottom: var(--s12); }
-  .case-title { display: flex; flex-direction: column; }
-  h1 { font-size: var(--text-2xl); font-weight: 800; font-stretch: 112%; letter-spacing: -0.045em; line-height: 0.98; overflow-wrap: anywhere; }
-  .lede { max-width: 30ch; margin: var(--s8) 0; font-size: var(--text-l); line-height: 1.25; }
-  .facts { margin-top: auto; }
-  .case-print figcaption { max-width: 48ch; padding-inline: 7.5%; }
+  .case-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap);
+    padding-top: var(--s8);
+    padding-bottom: var(--s12);
+  }
+  .case-title {
+    display: flex;
+    flex-direction: column;
+  }
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+  }
+  .lede {
+    max-width: 30ch;
+    margin: var(--s8) 0;
+    font-size: var(--text-l);
+    line-height: 1.25;
+  }
+  .facts {
+    margin-top: auto;
+  }
+  .case-print figcaption {
+    max-width: 48ch;
+    padding-inline: 7.5%;
+  }
 
-  .case-cover { position: relative; display: block; width: 100%; margin-block: var(--s12) var(--section); padding: 0; border: 1px solid var(--line); background: var(--tint); cursor: zoom-in; }
-  .case-cover img { width: 100%; height: auto; max-height: 52rem; object-fit: cover; object-position: top; }
+  .case-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-block: var(--s12) var(--section);
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--tint);
+    cursor: zoom-in;
+  }
+  .case-cover img {
+    width: 100%;
+    height: auto;
+    max-height: 52rem;
+    object-fit: cover;
+    object-position: top;
+  }
 
-  .project-prose { width: min(100%, 44rem); margin-inline: auto; padding-bottom: var(--section); }
-  .project-prose :global(h3) { margin: var(--s16) 0 var(--s4); font-size: var(--text-l); line-height: 1.15; }
-  .project-prose :global(p) { margin-bottom: var(--s4); }
-  .project-prose :global(:is(ul, ol)) { margin-block: var(--s4) var(--s8); padding-left: var(--s6); }
-  .project-prose :global(ul) { list-style: square; }
-  .project-prose :global(ol) { list-style: decimal; }
-  .project-prose :global(li) { margin-bottom: var(--s2); padding-left: var(--s1); }
-  .project-prose :global(hr) { display: none; }
-  .project-prose :global(blockquote) { padding-left: var(--s4); border-left: 4px solid var(--ink); }
+  .project-prose {
+    width: min(100%, 44rem);
+    margin-inline: auto;
+    padding-bottom: var(--section);
+  }
+  .project-prose :global(h3) {
+    margin: var(--s16) 0 var(--s4);
+    font-size: var(--text-l);
+    line-height: 1.15;
+  }
+  .project-prose :global(p) {
+    margin-bottom: var(--s4);
+  }
+  .project-prose :global(:is(ul, ol)) {
+    margin-block: var(--s4) var(--s8);
+    padding-left: var(--s6);
+  }
+  .project-prose :global(ul) {
+    list-style: square;
+  }
+  .project-prose :global(ol) {
+    list-style: decimal;
+  }
+  .project-prose :global(li) {
+    margin-bottom: var(--s2);
+    padding-left: var(--s1);
+  }
+  .project-prose :global(hr) {
+    display: none;
+  }
+  .project-prose :global(blockquote) {
+    padding-left: var(--s4);
+    border-left: 4px solid var(--ink);
+  }
   .project-prose :global(pre) {
     max-width: 100%;
     margin-block: var(--s6);
@@ -134,22 +222,58 @@ const Content = detail.Content;
     font-size: 0.875rem;
     overflow-x: auto;
   }
-  .project-prose :global(code) { font-family: var(--mono); font-size: 0.88em; }
-  .project-prose :global(pre code) { font-size: 1em; }
-  .project-prose :global(:is(a, .case-inline-link)) { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-  .project-prose :global(.case-inline-link) { display: inline-flex; align-items: center; gap: var(--s1); }
+  .project-prose :global(code) {
+    font-family: var(--mono);
+    font-size: 0.88em;
+  }
+  .project-prose :global(pre code) {
+    font-size: 1em;
+  }
+  .project-prose :global(:is(a, .case-inline-link)) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .project-prose :global(.case-inline-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);
+  }
 
   /* Utility classes in the MDX centre these wrappers with flex, which lets a
      wide diagram grow past the screen instead of scrolling. */
-  .project-prose :global(> div) { display: block; }
+  .project-prose :global(> div) {
+    display: block;
+  }
   /* The MDX wraps each figure in a utility-class div: image, caption, zoom. */
   .project-prose :global(div:has(> .case-image-link)) {
     display: block;
     margin-block: var(--s12);
   }
-  .project-prose :global(.case-image-link) { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .project-prose :global(.case-image-link img) { width: 100%; height: auto; max-height: 40rem; border: 1px solid var(--line); background: var(--tint); object-fit: contain; }
-  .project-prose :global(div > span) { display: block; margin-top: var(--s2); color: var(--muted); font-size: var(--text-s); }
+  .project-prose :global(.case-image-link) {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .project-prose :global(.case-image-link img) {
+    width: 100%;
+    height: auto;
+    max-height: 40rem;
+    border: 1px solid var(--line);
+    background: var(--tint);
+    object-fit: contain;
+  }
+  .project-prose :global(div > span) {
+    display: block;
+    margin-top: var(--s2);
+    color: var(--muted);
+    font-size: var(--text-s);
+  }
 
   /* Corner mark: the image opens in the viewer. */
   .case-main :global(.expand) {
@@ -164,17 +288,56 @@ const Content = detail.Content;
       var(--ink);
   }
 
-  .next-project { display: block; background: var(--plate); color: var(--on-plate); }
-  .next-project .shell { display: block; padding-block: var(--s12); }
-  .next-project strong { display: block; margin-top: var(--s2); font-size: var(--text-xl); font-weight: 750; letter-spacing: -0.03em; line-height: 1.02; }
-  @media (hover: hover) { .next-project:hover strong { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; } }
-  .case-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s8); padding-block: var(--s6); }
+  .next-project {
+    display: block;
+    background: var(--plate);
+    color: var(--on-plate);
+  }
+  .next-project .shell {
+    display: block;
+    padding-block: var(--s12);
+  }
+  .next-project strong {
+    display: block;
+    margin-top: var(--s2);
+    font-size: var(--text-xl);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  @media (hover: hover) {
+    .next-project:hover strong {
+      text-decoration: underline;
+      text-decoration-thickness: 0.07em;
+      text-underline-offset: 0.14em;
+    }
+  }
+  .case-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2) var(--s8);
+    padding-block: var(--s6);
+  }
 
   @media (max-width: 800px) {
-    .case-hero { grid-template-columns: 1fr; gap: var(--s12); }
-    .case-print { margin-inline: calc(var(--gutter-left) * -1) calc(var(--gutter-right) * -1); }
-    .facts { margin-top: 0; }
-    .case-cover { width: calc(100% + var(--gutter-left) + var(--gutter-right)); margin-inline: calc(var(--gutter-left) * -1); margin-top: 0; border: 0; }
+    .case-hero {
+      grid-template-columns: 1fr;
+      gap: var(--s12);
+    }
+    .case-print {
+      margin-inline: calc(var(--gutter-left) * -1) calc(var(--gutter-right) * -1);
+    }
+    .facts {
+      margin-top: 0;
+    }
+    .case-cover {
+      width: calc(100% + var(--gutter-left) + var(--gutter-right));
+      margin-inline: calc(var(--gutter-left) * -1);
+      margin-top: 0;
+      border: 0;
+    }
     /* Wide diagrams bleed to the screen edge, which shows they scroll. */
     .project-prose :global(pre) {
       max-width: none;

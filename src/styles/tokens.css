@@ -57,9 +57,27 @@
   }
 }
 
-[data-ink="red"] { --plate: var(--red); --on-plate: var(--on-red); }
-[data-ink="green"] { --plate: var(--green); --on-plate: var(--on-green); }
-[data-ink="yellow"] { --plate: var(--yellow); --on-plate: var(--on-yellow); }
-[data-ink="blue"] { --plate: var(--blue); --on-plate: var(--on-blue); }
-[data-ink="pink"] { --plate: var(--pink); --on-plate: var(--on-pink); }
-[data-ink="sky"] { --plate: var(--sky); --on-plate: var(--on-sky); }
+[data-ink="red"] {
+  --plate: var(--red);
+  --on-plate: var(--on-red);
+}
+[data-ink="green"] {
+  --plate: var(--green);
+  --on-plate: var(--on-green);
+}
+[data-ink="yellow"] {
+  --plate: var(--yellow);
+  --on-plate: var(--on-yellow);
+}
+[data-ink="blue"] {
+  --plate: var(--blue);
+  --on-plate: var(--on-blue);
+}
+[data-ink="pink"] {
+  --plate: var(--pink);
+  --on-plate: var(--on-pink);
+}
+[data-ink="sky"] {
+  --plate: var(--sky);
+  --on-plate: var(--on-sky);
+}

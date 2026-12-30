@@ -19,7 +19,9 @@ import { careerEntries } from "@/data/site";
             <div class="detail">
               <p>{item.summary}</p>
               <p class="small muted">{item.tags.join(", ")}</p>
-              <a class="link small" href={item.website} target="_blank" rel="noreferrer">Visit {item.company}</a>
+              <a class="link small" href={item.website} target="_blank" rel="noreferrer">
+                Visit {item.company}
+              </a>
             </div>
           </div>
         </details>
@@ -28,7 +30,14 @@ import { careerEntries } from "@/data/site";
 
     <p class="publication">
       Also published:{" "}
-      <a class="link" href="https://ieeexplore.ieee.org/abstract/document/10796909" target="_blank" rel="noreferrer">Evaluating V2X communications in the CARLA simulator for collaborative planning</a>
+      <a
+        class="link"
+        href="https://ieeexplore.ieee.org/abstract/document/10796909"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Evaluating V2X communications in the CARLA simulator for collaborative planning
+      </a>
       <span class="muted">IEEE, December 2024</span>
     </p>
   </div>
@@ -45,23 +54,42 @@ import { careerEntries } from "@/data/site";
     stage.open = true;
     requestAnimationFrame(() => requestAnimationFrame(() => delete list.dataset.instant));
   };
-  document.addEventListener("click", (event) => {
-    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("[data-career-link]");
-    if (link) openStage(link.hash);
-  }, { capture: true });
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link =
+        event.target instanceof Element &&
+        event.target.closest<HTMLAnchorElement>("[data-career-link]");
+      if (link) openStage(link.hash);
+    },
+    { capture: true },
+  );
   document.addEventListener("astro:page-load", () => openStage(location.hash));
 </script>
 
 <style>
-  details { position: relative; border-top: 1px solid var(--line); }
-  details:last-child { border-bottom: 1px solid var(--line); }
-  summary, .detail {
+  details {
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary,
+  .detail {
     display: grid;
     grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 5fr) 8rem;
     column-gap: var(--gap);
   }
-  summary { align-items: center; padding-block: var(--s4); cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
+  summary {
+    align-items: center;
+    padding-block: var(--s4);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 
   /* The bar belongs to the whole entry, so it grows as the entry unfolds. */
   .bar {
@@ -75,16 +103,44 @@ import { careerEntries } from "@/data/site";
     background: var(--plate);
     transition: width 280ms var(--ease);
   }
-  [open] .bar { width: var(--full); }
-  @media (hover: hover) and (pointer: fine) { summary:hover .bar { width: var(--full); } }
+  [open] .bar {
+    width: var(--full);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover .bar {
+      width: var(--full);
+    }
+  }
 
-  .company { grid-column: 2; font-size: var(--text-l); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-  .role, .time { font-size: var(--text-s); line-height: 1.35; }
-  .time { text-align: right; font-variant-numeric: tabular-nums; }
-  .detail { padding-block: var(--s2) var(--s8); }
-  .detail > * { grid-column: 2 / 4; max-width: 62ch; }
-  .detail .small { margin-top: var(--s3); }
-  .detail .link { justify-self: start; }
+  .company {
+    grid-column: 2;
+    font-size: var(--text-l);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .role,
+  .time {
+    font-size: var(--text-s);
+    line-height: 1.35;
+  }
+  .time {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .detail {
+    padding-block: var(--s2) var(--s8);
+  }
+  .detail > * {
+    grid-column: 2 / 4;
+    max-width: 62ch;
+  }
+  .detail .small {
+    margin-top: var(--s3);
+  }
+  .detail .link {
+    justify-self: start;
+  }
 
   /* Unfolding. Browsers without ::details-content open and close at once. */
   details::details-content {
@@ -92,23 +148,53 @@ import { careerEntries } from "@/data/site";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows 220ms var(--ease), opacity 120ms ease-out, content-visibility 220ms allow-discrete;
+    transition:
+      grid-template-rows 220ms var(--ease),
+      opacity 120ms ease-out,
+      content-visibility 220ms allow-discrete;
   }
   details[open]::details-content {
     grid-template-rows: 1fr;
     opacity: 1;
-    transition: grid-template-rows 320ms var(--ease), opacity 240ms ease-out 60ms, content-visibility 320ms allow-discrete;
+    transition:
+      grid-template-rows 320ms var(--ease),
+      opacity 240ms ease-out 60ms,
+      content-visibility 320ms allow-discrete;
   }
-  .fold { min-height: 0; overflow: hidden; }
-  [data-instant] details::details-content, [data-instant] .bar { transition: none; }
+  .fold {
+    min-height: 0;
+    overflow: hidden;
+  }
+  [data-instant] details::details-content,
+  [data-instant] .bar {
+    transition: none;
+  }
   @media (prefers-reduced-motion: reduce) {
-    details::details-content, details[open]::details-content { transition: none; }
+    details::details-content,
+    details[open]::details-content {
+      transition: none;
+    }
   }
 
-  .publication { max-width: 62ch; margin-top: var(--s12); }
+  .publication {
+    max-width: 62ch;
+    margin-top: var(--s12);
+  }
   @media (max-width: 800px) {
-    summary, .detail { grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: var(--s3); }
-    .bar { --thin: 0.625rem; --full: 1.5rem; }
-    .role { grid-column: 2 / 4; grid-row: 2; margin-top: var(--s1); color: var(--muted); }
+    summary,
+    .detail {
+      grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+      column-gap: var(--s3);
+    }
+    .bar {
+      --thin: 0.625rem;
+      --full: 1.5rem;
+    }
+    .role {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      margin-top: var(--s1);
+      color: var(--muted);
+    }
   }
 </style>

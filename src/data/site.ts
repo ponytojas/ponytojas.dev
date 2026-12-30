@@ -52,13 +52,11 @@ export const featuredProjects: FeaturedProject[] = [
     category: "Self-hosted product",
     tags: ["Go", "React", "TypeScript", "SQLite"],
     image: "/projects/shiori/inbox.webp",
-    imageAlt:
-      "Shiori inbox with operational reading filters and saved bookmarks",
+    imageAlt: "Shiori inbox with operational reading filters and saved bookmarks",
     href: "https://github.com/ponytojas/shiori",
     cta: "View repository",
     ink: "red",
-    rule:
-      "Each line is something saved. The bookmark shows how far the reading got.",
+    rule: "Each line is something saved. The bookmark shows how far the reading got.",
   },
   {
     slug: "labtools",
@@ -72,15 +70,13 @@ export const featuredProjects: FeaturedProject[] = [
     image: "/projects/labtools/dashboard.webp",
     imageAlt: "Labtools monitoring dashboard",
     ink: "green",
-    rule:
-      "One dot per hour, one row per day. The colony breathes with the light, until one reading does not.",
+    rule: "One dot per hour, one row per day. The colony breathes with the light, until one reading does not.",
   },
   {
     slug: "my-tasks",
     number: "03",
     title: "MyTasks",
-    description:
-      "A personal work log that became an AI-assisted reporting tool for a wider team.",
+    description: "A personal work log that became an AI-assisted reporting tool for a wider team.",
     year: "2026",
     category: "Product",
     tags: ["Next.js", "PocketBase", "LLM"],
@@ -89,8 +85,7 @@ export const featuredProjects: FeaturedProject[] = [
     href: "https://github.com/ponytojas/manage-tasks",
     cta: "View repository",
     ink: "yellow",
-    rule:
-      "By Friday, half of Monday is gone.",
+    rule: "By Friday, half of Monday is gone.",
   },
   {
     slug: "flappy-ball",
@@ -106,15 +101,13 @@ export const featuredProjects: FeaturedProject[] = [
     href: "https://github.com/ponytojas/Flappy-Ball-RL",
     cta: "View repository",
     ink: "blue",
-    rule:
-      "Every line is one agent flying blind. Most hit a pipe. The yellow one learned.",
+    rule: "Every line is one agent flying blind. Most hit a pipe. The yellow one learned.",
   },
   {
     slug: "diun",
     number: "05",
     title: "Docker Image Update Notify",
-    description:
-      "A lightweight Go service that watches containers and sends useful update alerts.",
+    description: "A lightweight Go service that watches containers and sends useful update alerts.",
     year: "2025",
     category: "Infrastructure",
     tags: ["Go", "Docker API", "Cron", "Telegram"],
@@ -123,8 +116,7 @@ export const featuredProjects: FeaturedProject[] = [
     href: "https://github.com/ponytojas/DIUN",
     cta: "View repository",
     ink: "pink",
-    rule:
-      "A container that falls behind its image prints out of register.",
+    rule: "A container that falls behind its image prints out of register.",
   },
 ];
 
@@ -139,16 +131,7 @@ export const careerEntries: CareerEntry[] = [
     summary:
       "Building private cloud products used by thousands of BMW engineers: vehicle topology explorers, feature lifecycle tooling, background data pipelines and test-fleet planning systems.",
     website: "https://lumibit.io/",
-    tags: [
-      "Architecture",
-      "TypeScript",
-      "React",
-      "Mongo",
-      "PostgreSQL",
-      "GraphQL",
-      "Redis",
-      "SVG",
-    ],
+    tags: ["Architecture", "TypeScript", "React", "Mongo", "PostgreSQL", "GraphQL", "Redis", "SVG"],
   },
   {
     slug: "etra",
@@ -160,15 +143,7 @@ export const careerEntries: CareerEntry[] = [
     summary:
       "Led engineering for European smart-city research: public-transport digital twins, real-time telemetry, geospatial decision tools and secure DataSpace integrations.",
     website: "https://www.grupoetra.com/",
-    tags: [
-      "Digital twins",
-      "Deck.GL",
-      "Kubernetes",
-      "IoT",
-      "Meteor",
-      "DataSpaces",
-      "IDSA",
-    ],
+    tags: ["Digital twins", "Deck.GL", "Kubernetes", "IoT", "Meteor", "DataSpaces", "IDSA"],
   },
   {
     slug: "bounsel",
@@ -215,15 +190,7 @@ export const careerEntries: CareerEntry[] = [
     summary:
       "Delivered enterprise web platforms, IoT dashboards and hybrid mobile apps while mentoring junior developers and shaping projects with clients.",
     website: "https://www.anovagroup.es/",
-    tags: [
-      "Node.js",
-      "PostgreSQL",
-      "IoT",
-      "React Native",
-      "Python",
-      "edX",
-      "PHP",
-    ],
+    tags: ["Node.js", "PostgreSQL", "IoT", "React Native", "Python", "edX", "PHP"],
   },
   {
     slug: "narrativa",

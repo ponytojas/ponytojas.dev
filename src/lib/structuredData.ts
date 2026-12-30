@@ -5,9 +5,6 @@ export function personSchema(site: URL) {
     name: "Daniel Villalobos",
     jobTitle: "Senior software engineer",
     url: site.href,
-    sameAs: [
-      "https://github.com/ponytojas",
-      "https://www.linkedin.com/in/ponytojas/",
-    ],
+    sameAs: ["https://github.com/ponytojas", "https://www.linkedin.com/in/ponytojas/"],
   };
 }

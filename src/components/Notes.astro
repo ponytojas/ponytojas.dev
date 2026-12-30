@@ -15,7 +15,9 @@ const posts = getAllBlogPosts();
           <a href={`/notes/${post.slug}`}>
             <h3>{smartQuotes(post.title)}</h3>
             <p>{smartQuotes(post.excerpt)}</p>
-            <p class="small muted">{formatDate(post.date)}, {post.readTime}</p>
+            <p class="small muted">
+              {formatDate(post.date)}, {post.readTime}
+            </p>
           </a>
         </li>
       ))}
@@ -24,11 +26,39 @@ const posts = getAllBlogPosts();
 </section>
 
 <style>
-  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s12) var(--gap); }
-  a { display: block; padding-top: var(--s4); border-top: 4px solid var(--ink); }
-  h3 { max-width: 22ch; margin-bottom: var(--s4); font-size: var(--text-l); line-height: 1.1; }
-  @media (hover: hover) { a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; } }
-  p { max-width: 52ch; line-height: 1.45; }
-  .small { margin-top: var(--s4); }
-  @media (max-width: 800px) { ul { grid-template-columns: 1fr; } }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s12) var(--gap);
+  }
+  a {
+    display: block;
+    padding-top: var(--s4);
+    border-top: 4px solid var(--ink);
+  }
+  h3 {
+    max-width: 22ch;
+    margin-bottom: var(--s4);
+    font-size: var(--text-l);
+    line-height: 1.1;
+  }
+  @media (hover: hover) {
+    a:hover h3 {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.18em;
+    }
+  }
+  p {
+    max-width: 52ch;
+    line-height: 1.45;
+  }
+  .small {
+    margin-top: var(--s4);
+  }
+  @media (max-width: 800px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

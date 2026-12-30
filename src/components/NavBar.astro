@@ -7,30 +7,42 @@ const navItems = [
   { label: "Notes", href: "#notes" },
   { label: "About", href: "#about" },
 ];
-const inks = [...careerEntries].reverse().map(({ ink }) => ink);
+const inks = careerEntries.toReversed().map(({ ink }) => ink);
 ---
 
 <header class="site-header">
   <nav class="shell bar" aria-label="Primary navigation">
     <a class="mark" href="#top" aria-label="Daniel Villalobos, back to top">
-      {inks.map((ink) => <span data-ink={ink}></span>)}
+      {inks.map((ink) => (
+        <span data-ink={ink}></span>
+      ))}
     </a>
     <div class="desktop-links">
-      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      {navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
       <a href="mailto:daniel.villalobosdel@icloud.com">Let’s talk</a>
     </div>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      Menu
+    </button>
   </nav>
   <dialog class="mobile-menu" id="mobile-menu" aria-label="Navigation">
-    <button class="menu-close" type="button">Close</button>
+    <button class="menu-close" type="button">
+      Close
+    </button>
     <nav aria-label="Mobile navigation">
-      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      {navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
       <a href="mailto:daniel.villalobosdel@icloud.com">Let’s talk</a>
     </nav>
   </dialog>
   <noscript>
     <nav class="shell fallback-nav" aria-label="Section navigation">
-      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      {navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
     </nav>
   </noscript>
 </header>
@@ -51,16 +63,28 @@ const inks = [...careerEntries].reverse().map(({ ink }) => ink);
       document.body.classList.remove("menu-open");
     });
     menu.querySelector(".menu-close")?.addEventListener("click", () => menu.close());
-    menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menu.close()));
+    menu
+      .querySelectorAll("a")
+      .forEach((link) => link.addEventListener("click", () => menu.close()));
     const desktop = window.matchMedia("(min-width: 801px)");
-    const resize = () => { if (desktop.matches && menu.open) menu.close(); };
+    const resize = () => {
+      if (desktop.matches && menu.open) menu.close();
+    };
     desktop.addEventListener("change", resize);
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".desktop-links a, #mobile-menu nav a"));
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("#top, #work, #experience, #notes, #about, #contact"));
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".desktop-links a, #mobile-menu nav a"),
+    );
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("#top, #work, #experience, #notes, #about, #contact"),
+    );
     let frame = 0;
     const updateCurrentSection = () => {
-      const readingLine = document.querySelector(".site-header")!.getBoundingClientRect().bottom + window.innerHeight * 0.2;
-      const current = sections.findLast((section) => section.getBoundingClientRect().top <= readingLine)?.id;
+      const readingLine =
+        document.querySelector(".site-header")!.getBoundingClientRect().bottom +
+        window.innerHeight * 0.2;
+      const current = sections.findLast(
+        (section) => section.getBoundingClientRect().top <= readingLine,
+      )?.id;
       links.forEach((link) => {
         if (link.hash === `#${current}`) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
@@ -68,18 +92,25 @@ const inks = [...careerEntries].reverse().map(({ ink }) => ink);
     };
     const scheduleUpdate = () => {
       if (frame) return;
-      frame = window.requestAnimationFrame(() => { frame = 0; updateCurrentSection(); });
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateCurrentSection();
+      });
     };
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     updateCurrentSection();
-    document.addEventListener("astro:before-swap", () => {
-      menu.close();
-      desktop.removeEventListener("change", resize);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      window.cancelAnimationFrame(frame);
-    }, { once: true });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        menu.close();
+        desktop.removeEventListener("change", resize);
+        window.removeEventListener("scroll", scheduleUpdate);
+        window.removeEventListener("resize", scheduleUpdate);
+        window.cancelAnimationFrame(frame);
+      },
+      { once: true },
+    );
   };
   document.addEventListener("astro:page-load", initializeMenu);
   initializeMenu();
@@ -93,11 +124,31 @@ const inks = [...careerEntries].reverse().map(({ ink }) => ink);
     padding-top: env(safe-area-inset-top, 0px);
     background: var(--paper);
   }
-  .bar { display: flex; min-height: var(--header); align-items: center; justify-content: space-between; }
-  .mark { display: flex; width: 2.75rem; height: 2.75rem; align-items: center; gap: 2px; }
-  .mark span { flex: 1; height: 1.75rem; background: var(--plate); }
-  .desktop-links { display: flex; gap: clamp(var(--s6), 2.5vw, var(--s12)); }
-  .desktop-links a, .nav-toggle, .menu-close {
+  .bar {
+    display: flex;
+    min-height: var(--header);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mark {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    gap: 2px;
+  }
+  .mark span {
+    flex: 1;
+    height: 1.75rem;
+    background: var(--plate);
+  }
+  .desktop-links {
+    display: flex;
+    gap: clamp(var(--s6), 2.5vw, var(--s12));
+  }
+  .desktop-links a,
+  .nav-toggle,
+  .menu-close {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -106,10 +157,26 @@ const inks = [...careerEntries].reverse().map(({ ink }) => ink);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
-  .desktop-links a[aria-current], .mobile-menu a[aria-current] { text-decoration-line: underline; }
-  @media (hover: hover) { .desktop-links a:hover { text-decoration-line: underline; } }
-  .nav-toggle, .menu-close { min-width: 2.75rem; justify-content: flex-end; padding: 0; border: 0; background: none; }
-  .nav-toggle { display: none; }
+  .desktop-links a[aria-current],
+  .mobile-menu a[aria-current] {
+    text-decoration-line: underline;
+  }
+  @media (hover: hover) {
+    .desktop-links a:hover {
+      text-decoration-line: underline;
+    }
+  }
+  .nav-toggle,
+  .menu-close {
+    min-width: 2.75rem;
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .nav-toggle {
+    display: none;
+  }
   .mobile-menu {
     position: fixed;
     inset: 0;
@@ -124,9 +191,19 @@ const inks = [...careerEntries].reverse().map(({ ink }) => ink);
     color: var(--on-yellow);
     overflow-y: auto;
   }
-  .mobile-menu[open] { display: flex; flex-direction: column; justify-content: space-between; animation: menu-in 250ms var(--ease); }
-  .mobile-menu :focus-visible { outline-color: var(--on-yellow); }
-  .menu-close { min-height: var(--header); align-self: flex-end; }
+  .mobile-menu[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: menu-in 250ms var(--ease);
+  }
+  .mobile-menu :focus-visible {
+    outline-color: var(--on-yellow);
+  }
+  .menu-close {
+    min-height: var(--header);
+    align-self: flex-end;
+  }
   .mobile-menu nav a {
     display: block;
     padding-block: var(--s2);
@@ -137,11 +214,27 @@ const inks = [...careerEntries].reverse().map(({ ink }) => ink);
     text-decoration-thickness: 0.07em;
     text-underline-offset: 0.12em;
   }
-  @keyframes menu-in { from { transform: translateY(-100%); } }
-  .fallback-nav { display: flex; flex-wrap: wrap; gap: var(--s4); padding-block: var(--s2); font-size: var(--text-s); }
-  @media (max-width: 800px) {
-    .desktop-links { display: none; }
-    .nav-toggle { display: inline-flex; }
+  @keyframes menu-in {
+    from {
+      transform: translateY(-100%);
+    }
   }
-  :global(body.menu-open) { overflow: hidden; }
+  .fallback-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4);
+    padding-block: var(--s2);
+    font-size: var(--text-s);
+  }
+  @media (max-width: 800px) {
+    .desktop-links {
+      display: none;
+    }
+    .nav-toggle {
+      display: inline-flex;
+    }
+  }
+  :global(body.menu-open) {
+    overflow: hidden;
+  }
 </style>
