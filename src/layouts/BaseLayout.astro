@@ -1,24 +1,27 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import "@/styles/globals.css";
+import { themeColor, type Ground } from "@/data/site";
 
 interface Props {
   title?: string;
   description?: string;
   structuredData?: Record<string, unknown>;
+  ground?: Ground;
 }
 
 const {
   title = "Daniel Villalobos — Software engineer",
   description = "Senior software engineer building reliable systems, useful products and interfaces that make complexity feel simple.",
   structuredData,
+  ground = "paper",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const staging = import.meta.env.SITE_ENV === "staging";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ground={ground === "paper" ? undefined : ground}>
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -29,8 +32,16 @@ const staging = import.meta.env.SITE_ENV === "staging";
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
     <link rel="canonical" href={canonical} />
     {staging && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="preload" href="/fonts/jetbrains-mono/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f2eee3" data-default-color="#f2eee3" />
+    <link rel="preload" href="/fonts/inter-tight/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {ground === "paper" ? (
+      <>
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColor.paper} />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor.night} />
+      </>
+    ) : (
+      <meta name="theme-color" content={themeColor[ground]} />
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -98,31 +109,6 @@ const staging = import.meta.env.SITE_ENV === "staging";
         document.querySelectorAll("[data-year]").forEach((element) => {
           element.textContent = String(new Date().getFullYear());
         });
-
-        const themeMeta = document.querySelector('meta[name="theme-color"]');
-        const themedSections = document.querySelectorAll("[data-browser-theme]");
-
-        if (themeMeta && !document.querySelector(".site-header") && themedSections.length > 0 && "IntersectionObserver" in window) {
-          const defaultColor =
-            themeMeta.getAttribute("data-default-color") ?? "#f2eee3";
-          themeMeta.setAttribute("content", defaultColor);
-
-          const themeObserver = new IntersectionObserver((entries) => {
-            const activeSection = entries.find((entry) => entry.isIntersecting);
-            themeMeta.setAttribute(
-              "content",
-              activeSection?.target.getAttribute("data-browser-theme") ??
-                defaultColor,
-            );
-          });
-
-          themedSections.forEach((section) => themeObserver.observe(section));
-          document.addEventListener(
-            "astro:before-swap",
-            () => themeObserver.disconnect(),
-            { once: true },
-          );
-        }
       };
 
       document.addEventListener("astro:page-load", initializePage);

@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getAllBlogPosts, type BlogPost } from "@/data/blog";
 import { formatDate } from "@/lib/formatDate";
+import { smartQuotes } from "@/lib/typography";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { personSchema } from "@/lib/structuredData";
 
@@ -38,24 +39,28 @@ const structuredData = {
 ---
 
 <BaseLayout title={`${post.title} — Daniel Villalobos`} description={post.excerpt} structuredData={structuredData}>
-  <header class="note-nav shell">
+  <header class="note-nav rule-bottom shell meta">
     <a href="/" aria-label="Back to Daniel Villalobos home">Daniel Villalobos</a>
     <a href="/#notes">← All notes</a>
   </header>
 
   <main class="note-page" id="main-content" tabindex="-1">
     <header class="note-hero shell">
-      <div class="note-meta">
-        <span>{formatDate(post.date)}</span>
-        <span>{post.readTime}</span>
-        <span>Note</span>
-      </div>
-      <h1>{post.title}</h1>
-      <p>{post.excerpt}</p>
+      <ul class="note-meta meta meta-list">
+        <li>{formatDate(post.date)}</li>
+        <li>{post.readTime}</li>
+        <li>Note</li>
+      </ul>
+      <h1>{smartQuotes(post.title)}</h1>
+      <p>{smartQuotes(post.excerpt)}</p>
     </header>
 
-    <div class="note-rule" aria-hidden="true">
-      <span>Read slowly · Keep the useful parts · Question the rest ·</span>
+    <div class="note-rule rule-top rule-bottom shell meta" aria-hidden="true">
+      <ul class="meta-list">
+        <li>Read slowly</li>
+        <li>Keep the useful parts</li>
+        <li>Question the rest</li>
+      </ul>
     </div>
 
     <article class="note-content shell prose">
@@ -63,15 +68,15 @@ const structuredData = {
     </article>
   </main>
 
-  <footer class="note-footer shell">
+  <footer class="note-footer rule-top shell meta">
     <p>Thanks for reading.</p>
     <a href="mailto:daniel.villalobosdel@icloud.com">Discuss this note ↗</a>
   </footer>
 </BaseLayout>
 
 <style>
-  :global(body) {
-    background: var(--cream);
+  .note-page {
+    --note-measure: 48rem;
   }
 
   .note-nav {
@@ -80,93 +85,90 @@ const structuredData = {
     min-height: calc(5.5rem + var(--safe-area-top));
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--ink);
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
   }
 
-  .note-nav a:first-child {
-    letter-spacing: 0.02em;
-  }
   .note-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .note-nav a:hover, .note-footer a:hover { text-decoration: underline; text-underline-offset: var(--space-2); }
 
   .note-hero {
-    padding-top: clamp(3rem, 8vw, 8rem);
-    padding-bottom: clamp(3rem, 7vw, 7rem);
+    padding-top: clamp(var(--space-16), 8vw, var(--space-32));
+    padding-bottom: clamp(var(--space-12), 7vw, var(--space-24));
   }
 
   .note-meta {
-    display: flex;
-    gap: 1.5rem;
-    color: var(--orange-dark);
-    font-size: 0.62rem;
-    font-weight: 700;
-    text-transform: uppercase;
+    color: var(--color-text-muted);
   }
 
   .note-hero h1 {
     max-width: 14ch;
-    margin: clamp(2rem, 5vw, 5rem) 0 2rem;
+    margin: clamp(var(--space-8), 5vw, var(--space-16)) 0 var(--space-8);
     font-family: var(--font-display);
-    font-size: clamp(3.7rem, 9.5vw, 9.5rem);
-    font-weight: 900;
-    letter-spacing: -0.078em;
-    line-height: 0.84;
+    font-size: clamp(var(--type-scale-xl), 8vw, var(--type-scale-display));
+    font-weight: var(--type-weight-black);
+    letter-spacing: var(--type-tracking-tight);
+    line-height: var(--type-line-height-tight);
   }
 
+  /* Subtitle starts on the same line as the body column below. */
   .note-hero > p {
-    max-width: 52ch;
-    margin: 0 0 0 auto;
+    max-width: calc(var(--note-measure) - var(--gutter-left) - var(--gutter-right));
+    margin: 0 0 0 max(0px, calc((100% - var(--note-measure)) / 2 + var(--gutter-left)));
     font-family: var(--font-serif);
-    font-size: clamp(1.2rem, 2.3vw, 2rem);
-    line-height: 1.15;
+    font-size: clamp(var(--type-scale-lg), 2.3vw, var(--type-scale-xl));
+    line-height: var(--type-line-height-tight);
   }
 
   .note-rule {
     display: flex;
-    min-height: 3.2rem;
+    min-height: 3.25rem;
     align-items: center;
     overflow: hidden;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    background: var(--acid);
-    font-size: 0.63rem;
-    font-weight: 700;
-    text-transform: uppercase;
+    color: var(--color-text-muted);
     white-space: nowrap;
   }
 
-  .note-rule span {
-    margin-left: var(--page-gutter);
-  }
-
   .note-content {
-    max-width: 48rem;
-    padding-top: clamp(4rem, 8vw, 7rem);
-    padding-bottom: clamp(5rem, 10vw, 10rem);
+    --tw-prose-body: var(--color-text);
+    --tw-prose-headings: var(--color-text);
+    --tw-prose-lead: var(--color-text);
+    --tw-prose-links: var(--color-text);
+    --tw-prose-bold: var(--color-text);
+    --tw-prose-counters: var(--color-text-muted);
+    --tw-prose-bullets: var(--color-text-muted);
+    --tw-prose-hr: var(--color-border);
+    --tw-prose-quotes: var(--color-text);
+    --tw-prose-quote-borders: var(--color-border-strong);
+    --tw-prose-captions: var(--color-text-muted);
+    --tw-prose-code: var(--color-text);
+    --tw-prose-pre-code: var(--color-text);
+    --tw-prose-pre-bg: var(--color-surface);
+    --tw-prose-th-borders: var(--color-border);
+    --tw-prose-td-borders: var(--color-border);
+    max-width: var(--note-measure);
+    padding-top: clamp(var(--space-16), 8vw, var(--space-24));
+    padding-bottom: clamp(var(--space-24), 10vw, var(--space-32));
   }
 
   .note-content :global(p),
   .note-content :global(li) {
-    font-family: Georgia, serif;
-    font-size: clamp(1.08rem, 1.7vw, 1.3rem);
-    line-height: 1.75;
+    font-family: var(--font-body);
+    font-size: var(--type-scale-md);
+    line-height: var(--type-line-height-normal);
   }
 
   .note-content :global(p) {
-    margin: 0 0 1.7em;
+    margin: 0 0 var(--space-6);
   }
 
   .note-content :global(blockquote) {
-    margin: 0 0 2.5rem;
-    padding-left: 1.5rem;
-    border-left: 0.35rem solid var(--orange);
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 3.5rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1;
+    margin: 0 0 var(--space-12);
+    padding-left: var(--space-6);
+    border-left: var(--border-thin) solid var(--color-border-strong);
+    font-family: var(--font-body);
+    font-size: var(--type-scale-lg);
+    font-style: normal;
+    font-weight: var(--type-weight-regular);
+    line-height: var(--type-line-height-tight);
   }
 
   .note-content :global(blockquote p) {
@@ -175,37 +177,28 @@ const structuredData = {
   }
 
   .note-content :global(strong) {
-    text-decoration: underline;
-    text-decoration-color: var(--orange);
-    text-decoration-thickness: 0.1em;
-    text-underline-offset: 0.12em;
+    font-weight: var(--type-weight-bold);
   }
 
   .note-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-    border-top: 1px solid var(--ink);
-    font-size: 0.65rem;
-    text-transform: uppercase;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
   }
 
   .note-footer p { margin: 0; }
 
-  @media (max-width: 650px) {
-    .note-hero h1 {
-      font-size: clamp(3.4rem, 16vw, 5.2rem);
-    }
-
+  @media (max-width: 800px) {
     .note-meta {
       flex-wrap: wrap;
     }
 
-    .note-content :global(p),
-    .note-content :global(li) {
-      font-size: 1.08rem;
+    .note-rule {
+      padding-block: var(--space-3);
+      white-space: normal;
     }
+
   }
 </style>

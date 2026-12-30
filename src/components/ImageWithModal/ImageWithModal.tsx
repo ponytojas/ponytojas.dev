@@ -21,23 +21,35 @@ export const ImageWithModal: React.FC<ImageWithModalProps> = ({
   height,
   ...props
 }) => (
-  <button
-    type="button"
-    className={["case-image-link", triggerClassName].filter(Boolean).join(" ")}
-    data-image-modal
-    data-full-src={fullSrc ?? src}
-    aria-label={alt ? `Open image viewer: ${alt}` : "Open image viewer"}
-  >
-    <img
-      {...props}
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      className={className}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-    />
-    <span className="case-image-action" aria-hidden="true">Zoom image +</span>
-  </button>
+  <>
+    <button
+      type="button"
+      className={["case-image-link", triggerClassName].filter(Boolean).join(" ")}
+      data-image-modal
+      data-full-src={fullSrc ?? src}
+      aria-label={alt ? `Open image viewer: ${alt}` : "Open image viewer"}
+    >
+      <img
+        {...props}
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </button>
+    {/* Pointer shortcut next to the caption; keyboard and AT use the image button. */}
+    <button
+      type="button"
+      className="case-image-action"
+      data-image-modal
+      data-full-src={fullSrc ?? src}
+      aria-hidden="true"
+      tabIndex={-1}
+    >
+      Zoom image +
+    </button>
+  </>
 );

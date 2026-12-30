@@ -1,15 +1,15 @@
-export type ProjectTone =
-  | "cream"
-  | "orange"
-  | "acid"
-  | "blue"
-  | "ink"
-  | "mint"
-  | "pink"
-  | "salmon"
-  | "lilac"
-  | "sky"
-  | "gold";
+export type Ground = "paper" | "night" | "taupe" | "olive" | "wine" | "cobalt";
+
+// Mirrors the ground backgrounds in styles/grounds.css and the editorial
+// tokens.json (paper/night); meta tags cannot read CSS variables.
+export const themeColor: Record<Ground, string> = {
+  paper: "#f1ede2",
+  night: "#232323",
+  taupe: "#625a4f",
+  olive: "#3d4233",
+  wine: "#5a2232",
+  cobalt: "#1238a8",
+};
 
 export type FeaturedProject = {
   slug: string;
@@ -23,7 +23,7 @@ export type FeaturedProject = {
   imageAlt: string;
   href?: string;
   cta?: string;
-  tone: ProjectTone;
+  ground: Ground;
 };
 
 export type CareerEntry = {
@@ -50,7 +50,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Shiori inbox with operational reading filters and saved bookmarks",
     href: "https://github.com/ponytojas/shiori",
     cta: "View repository",
-    tone: "mint",
+    ground: "taupe",
   },
   {
     slug: "labtools",
@@ -63,7 +63,7 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ["Go", "MQTT", "IoT", "Data visualization", "Next.js"],
     image: "/projects/labtools/dashboard.webp",
     imageAlt: "Labtools monitoring dashboard",
-    tone: "cream",
+    ground: "olive",
   },
   {
     slug: "my-tasks",
@@ -78,7 +78,7 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "MyTasks weekly task interface",
     href: "https://github.com/ponytojas/manage-tasks",
     cta: "View repository",
-    tone: "orange",
+    ground: "paper",
   },
   {
     slug: "flappy-ball",
@@ -93,7 +93,7 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "Flappy-Ball reinforcement learning simulation",
     href: "https://github.com/ponytojas/Flappy-Ball-RL",
     cta: "View repository",
-    tone: "acid",
+    ground: "night",
   },
   {
     slug: "diun",
@@ -108,7 +108,7 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "Docker image update notifications",
     href: "https://github.com/ponytojas/DIUN",
     cta: "View repository",
-    tone: "salmon",
+    ground: "cobalt",
   },
 ];
 

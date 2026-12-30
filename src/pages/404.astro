@@ -12,8 +12,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 </BaseLayout>
 
 <style>
-  .missing-page { min-height: 100svh; display: flex; align-items: start; justify-content: center; flex-direction: column; gap: 2.5rem; padding-block: 4rem; }
+  .missing-page { min-height: 100svh; display: flex; align-items: start; justify-content: center; flex-direction: column; gap: var(--space-12); padding-block: var(--space-16); }
   h1 { max-width: 12ch; }
-  .serif-accent { color: var(--orange-dark); }
-  .missing-page > p:not(.section-kicker) { max-width: 45ch; font-size: 0.9rem; line-height: 1.75; }
+  @media (max-width: 800px) { h1 { font-size: min(var(--type-scale-display), 15vw); } }
+  .missing-page > p:not(.section-kicker) { max-width: 45ch; margin: 0; }
 </style>

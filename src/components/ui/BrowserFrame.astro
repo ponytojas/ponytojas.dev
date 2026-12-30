@@ -10,55 +10,35 @@ const { src, alt, title } = Astro.props;
 
 <div class="browser-frame">
   <div class="browser-bar" aria-hidden="true">
-    <span></span><span></span><span></span>
-    <small>{title}</small>
+    <small class="meta">{title}</small>
   </div>
   <img src={src} alt={alt} loading="lazy" decoding="async" width="1200" height="800" />
 </div>
 
 <style>
   .browser-frame {
-    width: 96%;
+    width: 100%;
     max-height: 21rem;
     margin: auto;
-    border: 1px solid var(--ink);
-    background: #f7f4ec;
-    color: var(--ink);
+    border: var(--border-thin) solid color-mix(in srgb, var(--color-text) 16%, transparent);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    box-shadow: var(--shadow-media);
     overflow: hidden;
-    transform: rotate(-1.5deg);
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  :global(.project-card:nth-child(even)) .browser-frame {
-    transform: rotate(1.5deg);
-  }
-
-  :global(.project-card:hover) .browser-frame,
-  :global(.project-card:focus-within) .browser-frame {
-    transform: rotate(0deg) translateY(-0.5rem);
   }
 
   .browser-bar {
     display: flex;
     height: 2rem;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0 0.65rem;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .browser-bar span {
-    width: 0.45rem;
-    height: 0.45rem;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
+    gap: var(--space-1);
+    padding: 0 var(--space-3);
+    border-bottom: var(--border-thin) solid color-mix(in srgb, var(--color-text) 16%, transparent);
   }
 
   .browser-bar small {
     max-width: 70%;
-    margin-left: auto;
     overflow: hidden;
-    font-size: 0.5rem;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -70,16 +50,7 @@ const { src, alt, title } = Astro.props;
     object-position: top center;
   }
 
-  @media (max-width: 700px) {
-    .browser-frame {
-    width: 96%;
-      transform: rotate(-1deg);
-    }
-
-    :global(.project-card:nth-child(even)) .browser-frame {
-      transform: rotate(1deg);
-    }
-
+  @media (max-width: 800px) {
     img {
       height: 12.5rem;
     }
