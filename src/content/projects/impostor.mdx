@@ -1,0 +1,37 @@
+---
+title: "Impostor"
+description: "A party game for one phone: everyone gets the same word, except one."
+featured: false
+order: 80
+year: 2026
+category: "Game"
+tags: [React, TypeScript, Vite]
+ink: "red"
+rule: "Everyone gets the same word. Almost everyone."
+image: "/projects/impostor/phone.webp"
+imageAlt: "Three phone screens of Impostor: adding players, the dealt cards and a revealed word"
+href: "https://impostor.ponytojas.dev"
+cta: "Play it"
+---
+
+import { ImageWithModal } from "@/components/ImageWithModal/ImageWithModal";
+
+<div className="flex flex-col justify-center items-center my-8">
+  <ImageWithModal
+    src="/projects/impostor/setup.webp"
+    alt="Player list with five names"
+    width={1920}
+    height={1200}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">Adding the players</span>
+</div>
+
+<div className="flex flex-col justify-center items-center my-8">
+  <ImageWithModal
+    src="/projects/impostor/round.webp"
+    alt="Dealt cards with one of them revealed as the impostor"
+    width={1920}
+    height={1200}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">A card stays visible for five seconds</span>
+</div>

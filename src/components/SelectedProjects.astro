@@ -1,14 +1,22 @@
 ---
 import ProjectPrint from "@/components/ProjectPrint.astro";
-import { featuredProjects } from "@/data/site";
+import { projects } from "@/data/projects";
+
+const featured = projects.filter((project) => project.featured);
+const others = projects.filter((project) => !project.featured);
+
+// Rows of two large prints, then rows of three, so any number fills its rows.
+const count = featured.length;
+const pairs = count === 3 ? 0 : [1, 2, 3].find((n) => count >= n * 2 && (count - n * 2) % 3 === 0);
+const large = (pairs ?? 0) * 2;
 ---
 
 <section class="section" id="work">
   <div class="shell">
     <h2>Work that earns its keep.</h2>
     <ul class="prints">
-      {featuredProjects.map((project) => (
-        <li>
+      {featured.map((project, index) => (
+        <li class:list={{ large: index < large }}>
           <a href={`/work/${project.slug}`}>
             <div class="sheet">
               <ProjectPrint slug={project.slug} ink={project.ink} />
@@ -22,6 +30,22 @@ import { featuredProjects } from "@/data/site";
         </li>
       ))}
     </ul>
+    {others.length > 0 && (
+      <ul class="others">
+        {others.map((project) => (
+          <li data-ink={project.ink}>
+            <a href={`/work/${project.slug}`}>
+              <span class="bar" aria-hidden="true" />
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <p class="small muted">
+                {project.category}, {project.year}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>
 
@@ -31,10 +55,10 @@ import { featuredProjects } from "@/data/site";
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: clamp(var(--s12), 5vw, 5rem) var(--gap);
   }
-  li {
+  .prints li {
     grid-column: span 2;
   }
-  li:nth-child(-n + 2) {
+  .prints .large {
     grid-column: span 3;
   }
   a {
@@ -61,10 +85,66 @@ import { featuredProjects } from "@/data/site";
   .small {
     margin-top: var(--s2);
   }
+
+  /* The rest of the work, listed the way the career entries are. */
+  .others {
+    margin-top: var(--section);
+    border-bottom: 1px solid var(--line);
+  }
+  .others a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 4fr) minmax(0, 6fr) 11rem;
+    align-items: baseline;
+    column-gap: var(--gap);
+    padding-block: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+  .others h3 {
+    grid-column: 2;
+    margin: 0;
+  }
+  .others .small {
+    margin: 0;
+    text-align: right;
+  }
+  .bar {
+    position: absolute;
+    top: var(--s4);
+    bottom: var(--s4);
+    left: 0;
+    width: 0.75rem;
+    background: var(--plate);
+    transition: width 280ms var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .others a:hover .bar {
+      width: 2.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
+  }
   @media (max-width: 800px) {
-    li,
-    li:nth-child(-n + 2) {
+    .prints li,
+    .prints .large {
       grid-column: 1 / -1;
+    }
+    .others a {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+      column-gap: var(--s3);
+      row-gap: var(--s1);
+    }
+    .others p {
+      grid-column: 2;
+    }
+    .others .small {
+      text-align: left;
+    }
+    .bar {
+      width: 0.625rem;
     }
   }
 </style>

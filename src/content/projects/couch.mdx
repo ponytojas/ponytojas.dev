@@ -1,0 +1,37 @@
+---
+title: "couch"
+description: "An Android TV launcher built for one television: mine."
+featured: true
+order: 20
+year: 2026
+category: "Personal software"
+tags: [Kotlin, Jetpack Compose, Android TV]
+ink: "yellow"
+rule: "One thing has the focus. Everything else makes room."
+image: "/projects/couch/home.webp"
+imageAlt: "couch home screen with full-screen art and a dock of apps"
+href: "https://github.com/ponytojas/couch"
+cta: "View repository"
+---
+
+import { ImageWithModal } from "@/components/ImageWithModal/ImageWithModal";
+
+<div className="flex flex-col justify-center items-center my-8">
+  <ImageWithModal
+    src="/projects/couch/row.webp"
+    alt="Continue Watching row over full-screen art"
+    width={1920}
+    height={1080}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">Continue Watching and recommendations</span>
+</div>
+
+<div className="flex flex-col justify-center items-center my-8">
+  <ImageWithModal
+    src="/projects/couch/sheet.webp"
+    alt="Details of a film with its synopsis and cast"
+    width={1920}
+    height={1080}
+  />
+  <span className="text-sm text-gray-500 dark:text-gray-400">Details of a title</span>
+</div>

@@ -19,18 +19,19 @@ Tests run against `dist`, so build first. Run `pnpm check` before you push.
 
 ## Where things live
 
-| Path                                                  | What it holds                                                              |
-| ----------------------------------------------------- | -------------------------------------------------------------------------- |
-| `src/data/site.ts`                                    | Projects shown on the home page, career entries, inks                      |
-| `src/data/projects.ts`, `src/data/blog.ts`            | Registries that connect the MDX bodies to their pages                      |
-| `src/content/projects`, `src/content/notes`           | MDX bodies                                                                 |
-| `src/content/experiences`, `src/content/publications` | Longer texts that no page renders. The visible career text is in `site.ts` |
-| `src/components/ProjectPrint.astro`                   | One SVG print per project                                                  |
-| `src/lib/viewer.ts`                                   | Image viewer: swipe, pinch, zoom, keyboard                                 |
-| `src/data/letterforms.ts`                             | Generated outlines of the hero letters. Do not edit by hand                |
-| `src/styles/tokens.css`                               | Colours, type scale, spacing. Use these variables, not literal values      |
-| `scripts/generate-markdown.mjs`                       | Writes the Markdown version of each page after the build                   |
-| `deploy/nginx.conf`                                   | Markdown negotiation, 404, staging robots header                           |
+| Path                                                  | What it holds                                                                           |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `src/content/projects`                                | One MDX file per project: all its data in the header, the page text below               |
+| `src/data/projects.ts`                                | Loads and validates those headers. The build fails and names the file when one is wrong |
+| `src/content/notes`, `src/data/blog.ts`               | MDX bodies of the notes, and their registry                                             |
+| `src/data/site.ts`                                    | Career entries, inks                                                                    |
+| `src/content/experiences`, `src/content/publications` | Longer texts that no page renders. The visible career text is in `site.ts`              |
+| `src/components/ProjectPrint.astro`                   | One SVG print per project                                                               |
+| `src/lib/viewer.ts`                                   | Image viewer: swipe, pinch, zoom, keyboard                                              |
+| `src/data/letterforms.ts`                             | Generated outlines of the hero letters. Do not edit by hand                             |
+| `src/styles/tokens.css`                               | Colours, type scale, spacing. Use these variables, not literal values                   |
+| `scripts/generate-markdown.mjs`                       | Writes the Markdown version of each page after the build                                |
+| `deploy/nginx.conf`                                   | Markdown negotiation, 404, staging robots header                                        |
 
 To add or change a project, note or job, follow `.claude/skills/manage-portfolio-content/SKILL.md`.
 
@@ -38,7 +39,7 @@ To add or change a project, note or job, follow `.claude/skills/manage-portfolio
 
 - The subject supplies the material. White or near-black paper, six inks, Archivo only. No decorative grain, labels or effects.
 - Hero: each letter of VILLALOBOS stands on one career year, coloured by company. On portrait screens the companies are full-width strata under the condensed name, as thick as the years spent there.
-- Each project has one print, drawn from the rule written in `site.ts`.
+- Each project has one print, drawn from the `rule` in its MDX header.
 - Keep the hero name and mobile menu animations, and support reduced motion. Keep the CV link. The owner rejected a prominent work button in the hero.
 - Prefer native HTML for navigation, disclosures and dialogs.
 

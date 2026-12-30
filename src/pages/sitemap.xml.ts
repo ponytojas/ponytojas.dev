@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { featuredProjects } from "@/data/site";
+import { projects } from "@/data/projects";
 import { getAllBlogPosts } from "@/data/blog";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     "/",
-    ...featuredProjects.map((project) => `/work/${project.slug}/`),
+    ...projects.map((project) => `/work/${project.slug}/`),
     ...getAllBlogPosts().map((post) => `/notes/${post.slug}/`),
   ];
   return new Response(

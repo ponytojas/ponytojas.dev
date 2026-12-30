@@ -1,72 +1,45 @@
-import LabtoolsProject from "@/content/projects/labtools.mdx";
-import DiunProject from "@/content/projects/diun.mdx";
-import FlappyBallProject from "@/content/projects/flappy-ball.mdx";
-import MyTasksProject from "@/content/projects/my-tasks.mdx";
-import ShioriProject from "@/content/projects/shiori.mdx";
+import type { ComponentProps, ComponentType } from "react";
+import { z } from "astro/zod";
 
-type MdxComponent = (...args: any[]) => any;
+type MDXContent = ComponentType<{
+  components?: { pre: ComponentType<ComponentProps<"pre">> };
+}>;
 
-export type ProjectMetadata = {
-  title: string;
-  subtitle?: string;
-  type?: string;
-  tags?: { technology: string; color: string }[];
-  link?: string;
-};
+/** The header of every file in src/content/projects. The file name is the slug. */
+const header = z.strictObject({
+  title: z.string(),
+  description: z.string(),
+  /** Featured projects get a large print on the home page; the rest go in the list below. */
+  featured: z.boolean(),
+  /** Lowest first, on the home page and in "Next project". */
+  order: z.number(),
+  year: z.number().int(),
+  category: z.string(),
+  tags: z.array(z.string()),
+  ink: z.enum(["red", "green", "yellow", "blue", "pink", "sky"]),
+  /** The drawing rule behind the project's print, in one sentence. */
+  rule: z.string(),
+  image: z.string().startsWith("/").optional(),
+  imageAlt: z.string().optional(),
+  href: z.url().optional(),
+  cta: z.string().optional(),
+});
 
-export type ProjectEntry = {
-  id: string;
-  metadata: ProjectMetadata;
-  Content: MdxComponent;
-};
+const files = import.meta.glob<{ default: MDXContent; frontmatter: unknown }>(
+  "../content/projects/*.mdx",
+  { eager: true },
+);
 
-const asComponent = (component: unknown) => component as MdxComponent;
+export const projects = Object.entries(files)
+  .map(([path, file]) => {
+    const slug = path
+      .split("/")
+      .pop()!
+      .replace(/\.mdx$/, "");
+    const { data, error } = header.safeParse(file.frontmatter);
+    if (error) throw new Error(`Check the header of ${slug}.mdx:\n${z.prettifyError(error)}`);
+    return Object.assign(data, { slug, Content: file.default });
+  })
+  .toSorted((a, b) => a.order - b.order);
 
-export const projects: ProjectEntry[] = [
-  {
-    id: "labtools",
-    metadata: {
-      title: "Labtools",
-      subtitle: "Inventory & IoT Monitoring for a Neuroscience Lab",
-      type: "Personal Project",
-    },
-    Content: asComponent(LabtoolsProject),
-  },
-  {
-    id: "diun",
-    metadata: {
-      title: "Docker Image Update Notify",
-      subtitle: "Stay Updated with the Latest Docker Images",
-      type: "Personal Project",
-    },
-    Content: asComponent(DiunProject),
-  },
-  {
-    id: "flappy-ball",
-    metadata: {
-      title: "Flappy-Ball RL",
-      subtitle: "A Reinforcement Learning Demo",
-      type: "Personal Project",
-    },
-    Content: asComponent(FlappyBallProject),
-  },
-  {
-    id: "my-tasks",
-    metadata: {
-      title: "MyTasks",
-      subtitle: "A Personal Task Logging and Summarization Tool",
-      type: "Personal Project",
-    },
-    Content: asComponent(MyTasksProject),
-  },
-  {
-    id: "shiori",
-    metadata: {
-      title: "Shiori",
-      subtitle: "A Self-Hosted Operational Reading Workflow",
-      type: "Personal Project",
-      link: "https://github.com/ponytojas/shiori",
-    },
-    Content: asComponent(ShioriProject),
-  },
-];
+export type Project = (typeof projects)[number];

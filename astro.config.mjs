@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "@mdx-js/rollup";
 import remarkGfm from "remark-gfm";
 import remarkFrontmatter from "remark-frontmatter";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { fileURLToPath } from "node:url";
 
 export default defineConfig({
@@ -14,7 +15,7 @@ export default defineConfig({
     plugins: [
       tailwindcss(),
       mdx({
-        remarkPlugins: [remarkGfm, remarkFrontmatter],
+        remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
       }),
     ],
     resolve: {

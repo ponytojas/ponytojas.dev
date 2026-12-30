@@ -55,6 +55,67 @@ const containers = Array.from({ length: 12 }, (_, i) => ({
   y: 62 + Math.floor(i / 2) * 148,
   behind: i === 7,
 }));
+
+// Refract: ragged source lines bend at the page edge and leave justified.
+const beams = Array.from({ length: 20 }, (_, i) => ({
+  y: 170 + i * 40,
+  from: [60, 130, 95, 190, 60, 160, 240][i % 7],
+  to: i % 7 === 6 ? 600 : 740,
+}));
+
+// couch: the focused tile takes room from the others, less the further they are.
+const spread = (count: number, focus: number, length: number, gap: number) => {
+  const weights = Array.from({ length: count }, (_, i) => 1 / (1 + Math.abs(i - focus) * 0.75));
+  const unit = (length - gap * (count - 1)) / weights.reduce((sum, weight) => sum + weight, 0);
+  let at = 0;
+  return weights.map((weight) => {
+    const tile = { at, size: weight * unit };
+    at += tile.size + gap;
+    return tile;
+  });
+};
+const tileColumns = spread(4, 1, 680, 18);
+const tileRows = spread(6, 2, 880, 18);
+
+// MusicBar: fourteen songs, each squeezed into the same strip.
+const songs = Array.from({ length: 14 }, (_, song) => ({
+  y: 62 + song * 63.5,
+  bars: Array.from({ length: 30 }, (_bar, i) => {
+    const wave = Math.sin(i * 0.9 + song * 2.3) * Math.sin(i * 0.23 + song) + Math.sin(i * 2.1);
+    return 6 + ((wave + 2) / 4) * 26;
+  }),
+}));
+
+// UnMetal: one picture drawn twice.
+const pixel = 44;
+const pixels = Array.from({ length: 21 * 4 }, (_, i) => i).filter(
+  (i) => Math.abs(Math.sin((i + 1) * 12.9898) * 43758.5453) % 1 > 0.46,
+);
+
+// Impostor: twelve cards with the same word, except one.
+const word = [..."SOL"].map((char, i, all) => ({
+  path: letterforms[char].path,
+  at: all.slice(0, i).reduce((sum, before) => sum + letterforms[before].width + 45, 0),
+}));
+
+// Fase: one session wound into a spiral, in real lengths.
+const phases = Array.from({ length: 11 }, (_, i) => ({
+  work: i % 2 === 0,
+  length: i % 2 === 0 ? 750 : 270,
+}));
+const turn = 62 / (Math.PI * 2);
+let angle = 5;
+const session = phases.map(({ work, length }) => {
+  const points: string[] = [];
+  for (let done = 0; done < length; done += 8) {
+    const radius = turn * angle;
+    points.push(
+      `${(400 + Math.cos(angle) * radius).toFixed(1)},${(500 + Math.sin(angle) * radius).toFixed(1)}`,
+    );
+    angle += 8 / radius;
+  }
+  return { work, points: points.join(" ") };
+});
 ---
 
 <svg class="print" data-ink={ink} viewBox="0 0 800 1000" aria-hidden="true">
@@ -127,6 +188,74 @@ const containers = Array.from({ length: 12 }, (_, i) => ({
         ))}
       </g>
     ))}
+
+  {slug === "refract" &&
+    beams.map(({ y, from, to }) => (
+      <>
+        <path class="source" d={`M${from} ${y - (400 - from) * 0.32}L400 ${y}`} />
+        <path class="typeset" d={`M400 ${y}H${to}`} />
+      </>
+    ))}
+
+  {slug === "couch" &&
+    tileRows.map((row, r) =>
+      tileColumns.map((column, c) => (
+        <rect
+          class={r === 2 && c === 1 ? "paper" : "ink"}
+          x={60 + column.at}
+          y={60 + row.at}
+          width={column.size}
+          height={row.size}
+        />
+      )),
+    )}
+
+  {slug === "musicbar" &&
+    songs.map(({ y, bars }) => (
+      <g transform={`translate(60 ${y})`}>
+        <rect class="ink" width="680" height="46" />
+        <rect class="paper" x="7" y="7" width="32" height="32" />
+        {bars.map((height, i) => (
+          <rect class="paper" x={62 + i * 20.4} y={23 - height / 2} width="11" height={height} />
+        ))}
+      </g>
+    ))}
+
+  {slug === "unmetal-native" &&
+    [32, 416].map((x) => (
+      <g transform={`translate(${x} 38)`}>
+        {pixels.map((i) => {
+          const column = i % 4;
+          const y = Math.floor(i / 4) * pixel;
+          return [column, 7 - column].map((at) => (
+            <rect
+              class={i % 11 === 0 ? "alert" : "paper"}
+              x={at * pixel}
+              y={y}
+              width={pixel}
+              height={pixel}
+            />
+          ));
+        })}
+      </g>
+    ))}
+
+  {slug === "impostor" &&
+    Array.from({ length: 12 }, (_, i) => (
+      <g transform={`translate(${60 + (i % 3) * 235} ${60 + Math.floor(i / 3) * 224})`}>
+        <rect class="paper" width="210" height="208" />
+        {i !== 7 && (
+          <g transform="translate(24 68) scale(0.098)">
+            {word.map(({ path, at }) => (
+              <path class="ink" d={path} transform={`translate(${at} 0)`} />
+            ))}
+          </g>
+        )}
+      </g>
+    ))}
+
+  {slug === "fase" &&
+    session.map(({ work, points }) => <polyline class={work ? "work" : "rest"} points={points} />)}
 </svg>
 
 <style>
@@ -167,5 +296,23 @@ const containers = Array.from({ length: 12 }, (_, i) => ({
     stroke-width: 14;
     stroke-linejoin: round;
     stroke-linecap: round;
+  }
+  .source,
+  .typeset,
+  .work,
+  .rest {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 5;
+  }
+  .typeset {
+    stroke-width: 19;
+  }
+  .work,
+  .rest {
+    stroke: #ffffff;
+  }
+  .work {
+    stroke-width: 42;
   }
 </style>
