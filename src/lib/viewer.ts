@@ -111,9 +111,17 @@ export const initializeViewer = () => {
   };
 
   let stepping = false;
+  let queued = 0;
   const step = async (direction: number) => {
-    if (stepping) return;
-    if (!slides[index + direction]) return reset(true);
+    // Presses made during a transition add up and run afterwards.
+    if (stepping) {
+      queued += direction;
+      return;
+    }
+    if (!slides[index + direction]) {
+      queued = 0;
+      return reset(true);
+    }
     if (calm.matches) return show(index + direction);
     stepping = true;
     const travel = stage.clientWidth * direction;
@@ -137,6 +145,9 @@ export const initializeViewer = () => {
       { duration: 200, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
     );
     stepping = false;
+    const next = Math.sign(queued);
+    queued = viewer.open ? queued - next : 0;
+    if (next && viewer.open) step(next);
   };
 
   document.addEventListener(
