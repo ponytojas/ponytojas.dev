@@ -1,121 +1,65 @@
-/* Generated from ~/.claude/skills/design-styles/styles/editorial/tokens.json.
- * Regenerate: node ~/.claude/skills/design-styles/scripts/tokens-to-css.mjs ~/.claude/skills/design-styles/styles/editorial/tokens.json
- * Do not edit by hand. */
+/* Paper, ink and six printing inks. Hand-written: this is the whole system. */
 :root {
-  --color-bg: #f1ede2;
-  --color-surface: #f7f4ec;
-  --color-surface-raised: #fbf9f4;
-  --color-text: #161612;
-  --color-text-muted: #5f5b52;
-  --color-border: #cfc9bb;
-  --color-border-strong: #161612;
-  --color-accent: #b8321a;
-  --color-accent-contrast: #ffffff;
-  --color-support1: #1238a8;
-  --color-support1-contrast: #f4ecd8;
-  --color-support2: #9a7a2e;
-  --color-success: #2f6b3a;
-  --color-warning: #9a6b12;
-  --color-danger: #b3261e;
-  --color-focus: #b8321a;
-  --ground-night-bg: #232323;
-  --ground-night-text: #ece8df;
-  --ground-night-accent: #ff5a3c;
-  --ground-taupe-bg: #625a4f;
-  --ground-taupe-text: #f1e2b8;
-  --ground-taupe-accent: #f1e2b8;
-  --ground-olive-bg: #3d4233;
-  --ground-olive-text: #d9b45a;
-  --ground-olive-accent: #d9b45a;
-  --ground-wine-bg: #5a2232;
-  --ground-wine-text: #e7a6e3;
-  --ground-wine-accent: #e7a6e3;
-  --ground-cobalt-bg: #1238a8;
-  --ground-cobalt-text: #f4ecd8;
-  --ground-cobalt-accent: #f4ecd8;
-  --font-display: 'Neue Haas Grotesk Display', 'Inter Tight', 'Inter', system-ui, sans-serif;
-  --font-body: 'Neue Haas Grotesk Text', 'Inter', system-ui, sans-serif;
-  --font-serif: 'Ivar Display', 'Instrument Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
-  --type-scale-label: 12px;
-  --type-scale-sm: 14px;
-  --type-scale-md: 17px;
-  --type-scale-lg: 24px;
-  --type-scale-xl: 40px;
-  --type-scale-2xl: 64px;
-  --type-scale-display: clamp(72px, 14vw, 220px);
-  --type-weight-regular: 400;
-  --type-weight-medium: 500;
-  --type-weight-bold: 700;
-  --type-weight-black: 900;
-  --type-line-height-display: 0.82;
-  --type-line-height-tight: 1.05;
-  --type-line-height-normal: 1.55;
-  --type-tracking-display: -0.05em;
-  --type-tracking-tight: -0.02em;
-  --type-tracking-normal: 0;
-  --type-tracking-label: 0.08em;
-  --space-0: 0;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --space-32: 128px;
-  --radius-none: 0;
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
-  --border-thin: 1px;
-  --border-thick: 2px;
-  --shadow-none: none;
-  --shadow-media: 0 24px 48px rgba(22,22,18,0.18);
-  --motion-duration-fast: 140ms;
-  --motion-duration-normal: 240ms;
-  --motion-duration-expressive: 900ms;
-  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
-  --motion-easing-expressive: cubic-bezier(0.16, 1, 0.3, 1);
-  --layout-columns: 12;
-  --layout-gutter: 24px;
-  --layout-max-width: 1440px;
-  --layout-margin: clamp(16px, 3vw, 48px);
-  --layout-density: airy;
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #5c5c5c;
+  --line: #d4d4d4;
+  --tint: #f2f2f2;
+
+  /* --on-* is the readable colour on top of each ink. */
+  --red: #f8431d;
+  --on-red: #111111;
+  --green: #00734c;
+  --on-green: #ffffff;
+  --yellow: #ffc31f;
+  --on-yellow: #111111;
+  --blue: #2340dc;
+  --on-blue: #ffffff;
+  --pink: #ff9fc6;
+  --on-pink: #111111;
+  --sky: #8ed0ff;
+  --on-sky: #111111;
+
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-s: 0.9375rem;
+  --text-m: 1.125rem;
+  --text-l: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-xl: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-2xl: clamp(3rem, 1rem + 8vw, 8.5rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s12: 3rem;
+  --s16: 4rem;
+  --section: clamp(5rem, 10vw, 9rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --margin: clamp(1rem, 3.4vw, 3.5rem);
+  --header: 4rem;
+
+  --fast: 150ms;
+  --slow: 700ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #232323;
-    --color-surface: #2b2b2b;
-    --color-surface-raised: #333333;
-    --color-text: #ece8df;
-    --color-text-muted: #a8a397;
-    --color-border: #3d3d3a;
-    --color-border-strong: #ece8df;
-    --color-accent: #ff5a3c;
-    --color-accent-contrast: #161612;
-    --color-support1: #7d9bff;
-    --color-support1-contrast: #161612;
-    --color-support2: #d9b45a;
+    --paper: #121212;
+    --ink: #f4f4f4;
+    --muted: #a8a8a8;
+    --line: #3a3a3a;
+    --tint: #1e1e1e;
   }
 }
 
-[data-theme="dark"] {
-  --color-bg: #232323;
-  --color-surface: #2b2b2b;
-  --color-surface-raised: #333333;
-  --color-text: #ece8df;
-  --color-text-muted: #a8a397;
-  --color-border: #3d3d3a;
-  --color-border-strong: #ece8df;
-  --color-accent: #ff5a3c;
-  --color-accent-contrast: #161612;
-  --color-support1: #7d9bff;
-  --color-support1-contrast: #161612;
-  --color-support2: #d9b45a;
-}
+[data-ink="red"] { --plate: var(--red); --on-plate: var(--on-red); }
+[data-ink="green"] { --plate: var(--green); --on-plate: var(--on-green); }
+[data-ink="yellow"] { --plate: var(--yellow); --on-plate: var(--on-yellow); }
+[data-ink="blue"] { --plate: var(--blue); --on-plate: var(--on-blue); }
+[data-ink="pink"] { --plate: var(--pink); --on-plate: var(--on-pink); }
+[data-ink="sky"] { --plate: var(--sky); --on-plate: var(--on-sky); }

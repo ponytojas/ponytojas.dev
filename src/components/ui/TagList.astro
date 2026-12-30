@@ -7,13 +7,11 @@ interface Props {
 const { tags, label } = Astro.props;
 ---
 
-<ul class="tag-list meta meta-list" aria-label={label}>
+<ul class="small" aria-label={label}>
   {tags.map((tag) => <li>{tag}</li>)}
 </ul>
 
 <style>
-  .tag-list {
-    color: var(--color-text-muted);
-    row-gap: var(--space-1);
-  }
+  ul { display: flex; flex-wrap: wrap; column-gap: 0.28em; }
+  li:not(:last-child)::after { content: ","; }
 </style>

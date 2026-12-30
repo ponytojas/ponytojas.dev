@@ -1,14 +1,14 @@
-export type Ground = "paper" | "night" | "taupe" | "olive" | "wine" | "cobalt";
+/** Printing inks. Each one belongs to a project and to a stage of the career. */
+export type Ink = "red" | "green" | "yellow" | "blue" | "pink" | "sky";
 
-// Mirrors the ground backgrounds in styles/grounds.css and the editorial
-// tokens.json (paper/night); meta tags cannot read CSS variables.
-export const themeColor: Record<Ground, string> = {
-  paper: "#f1ede2",
-  night: "#232323",
-  taupe: "#625a4f",
-  olive: "#3d4233",
-  wine: "#5a2232",
-  cobalt: "#1238a8",
+/** Same values as styles/tokens.css: meta tags cannot read CSS variables. */
+export const inkColor: Record<Ink, string> = {
+  red: "#f8431d",
+  green: "#00734c",
+  yellow: "#ffc31f",
+  blue: "#2340dc",
+  pink: "#ff9fc6",
+  sky: "#8ed0ff",
 };
 
 export type FeaturedProject = {
@@ -23,10 +23,16 @@ export type FeaturedProject = {
   imageAlt: string;
   href?: string;
   cta?: string;
-  ground: Ground;
+  ink: Ink;
+  /** The drawing rule behind the project's print, in one sentence. */
+  rule: string;
 };
 
 export type CareerEntry = {
+  slug: string;
+  /** First calendar year credited to this company in the hero. */
+  since: number;
+  ink: Ink;
   company: string;
   role: string;
   time: string;
@@ -50,7 +56,9 @@ export const featuredProjects: FeaturedProject[] = [
       "Shiori inbox with operational reading filters and saved bookmarks",
     href: "https://github.com/ponytojas/shiori",
     cta: "View repository",
-    ground: "taupe",
+    ink: "red",
+    rule:
+      "Each line is something saved. The bookmark shows how far the reading got.",
   },
   {
     slug: "labtools",
@@ -63,7 +71,9 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ["Go", "MQTT", "IoT", "Data visualization", "Next.js"],
     image: "/projects/labtools/dashboard.webp",
     imageAlt: "Labtools monitoring dashboard",
-    ground: "olive",
+    ink: "green",
+    rule:
+      "One dot per hour, one row per day. The colony breathes with the light, until one reading does not.",
   },
   {
     slug: "my-tasks",
@@ -78,7 +88,9 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "MyTasks weekly task interface",
     href: "https://github.com/ponytojas/manage-tasks",
     cta: "View repository",
-    ground: "paper",
+    ink: "yellow",
+    rule:
+      "By Friday, half of Monday is gone.",
   },
   {
     slug: "flappy-ball",
@@ -93,7 +105,9 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "Flappy-Ball reinforcement learning simulation",
     href: "https://github.com/ponytojas/Flappy-Ball-RL",
     cta: "View repository",
-    ground: "night",
+    ink: "blue",
+    rule:
+      "Every line is one agent flying blind. Most hit a pipe. The yellow one learned.",
   },
   {
     slug: "diun",
@@ -108,12 +122,17 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "Docker image update notifications",
     href: "https://github.com/ponytojas/DIUN",
     cta: "View repository",
-    ground: "cobalt",
+    ink: "pink",
+    rule:
+      "A container that falls behind its image prints out of register.",
   },
 ];
 
 export const careerEntries: CareerEntry[] = [
   {
+    slug: "lumibit",
+    since: 2024,
+    ink: "blue",
     company: "Lumibit Digital",
     role: "Senior Fullstack Engineer · Principal Architect",
     time: "2024 — Now",
@@ -132,6 +151,9 @@ export const careerEntries: CareerEntry[] = [
     ],
   },
   {
+    slug: "etra",
+    since: 2023,
+    ink: "sky",
     company: "ETRA I+D",
     role: "Senior Software Engineer - Technical Lead",
     time: "2023 — 2024",
@@ -149,6 +171,9 @@ export const careerEntries: CareerEntry[] = [
     ],
   },
   {
+    slug: "bounsel",
+    since: 2022,
+    ink: "yellow",
     company: "Bounsel",
     role: "Software Engineer",
     time: "2022 — 2023",
@@ -158,6 +183,9 @@ export const careerEntries: CareerEntry[] = [
     tags: ["Nuxt", "Monorepos", "Performance", "Product"],
   },
   {
+    slug: "thermohuman",
+    since: 2021,
+    ink: "red",
     company: "Thermohuman",
     role: "Software engineer",
     time: "2021 — 2022",
@@ -178,6 +206,9 @@ export const careerEntries: CareerEntry[] = [
     ],
   },
   {
+    slug: "anova",
+    since: 2019,
+    ink: "green",
     company: "Anova IT Consulting",
     role: "Fullstack developer",
     time: "2019 — 2021",
@@ -195,6 +226,9 @@ export const careerEntries: CareerEntry[] = [
     ],
   },
   {
+    slug: "narrativa",
+    since: 2017,
+    ink: "pink",
     company: "Narrativa",
     role: "AI researcher",
     time: "2017 — 2019",

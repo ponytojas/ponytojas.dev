@@ -1,131 +1,43 @@
-<footer class="contact-section" id="contact">
-  <div class="shell contact-shell">
-    <div class="contact-top">
-      <p class="section-kicker">Have a useful problem?</p>
-      <p class="contact-note meta">Available for thoughtful conversations and interesting collaborations.</p>
-    </div>
+---
+import { careerEntries } from "@/data/site";
+---
 
-    <a class="contact-email section-title" href="mailto:daniel.villalobosdel@icloud.com">
-      Let&apos;s make it <span class="nobr">work. <span class="contact-arrow" aria-hidden="true">↗</span></span>
-    </a>
-
-    <div class="contact-bottom meta">
-      <div class="contact-details">
-        <a class="contact-address" href="mailto:daniel.villalobosdel@icloud.com">daniel.villalobosdel@icloud.com</a>
-        <p>Spain · Remote friendly</p>
-      </div>
-      <div class="social-links">
-        <a href="https://github.com/ponytojas" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/ponytojas/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="/cv-danielVillalobos.pdf" target="_blank" rel="noreferrer">CV ↗</a>
-      </div>
-      <p>© <span data-year>2026</span> Daniel Villalobos</p>
+<footer class="contact" id="contact">
+  <!-- The ground line the hero pillars stand on: same years, same inks. -->
+  <div class="ground" aria-hidden="true">
+    {[...careerEntries].reverse().map(({ ink }) => <span data-ink={ink}></span>)}
+  </div>
+  <div class="shell">
+    <p>Have a useful problem?</p>
+    <a class="call" href="mailto:daniel.villalobosdel@icloud.com">Let’s make it work.</a>
+    <div class="foot">
+      <a class="link" href="mailto:daniel.villalobosdel@icloud.com">daniel.villalobosdel@icloud.com</a>
+      <ul>
+        <li><a class="link" href="https://github.com/ponytojas" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/ponytojas/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a class="link" href="/cv-danielVillalobos.pdf" target="_blank" rel="noreferrer">CV</a></li>
+      </ul>
+      <p class="small muted">Spain, remote friendly. © <span data-year>2026</span> Daniel Villalobos</p>
     </div>
   </div>
 </footer>
 
 <style>
-  .contact-section {
-    margin-top: var(--section-space);
-    padding: 0 0 calc(var(--space-6) + var(--safe-area-bottom));
-  }
-
-  .contact-top {
-    padding-top: var(--space-6);
-    border-top: var(--border-thin) solid var(--color-border-strong);
-    display: grid;
-    row-gap: var(--space-4);
-  }
-
-  .contact-note {
-    max-width: 36ch;
-    margin: 0;
-    line-height: var(--type-line-height-normal);
-    color: var(--color-text-muted);
-  }
-
-  .nobr { white-space: nowrap; }
-
-  .contact-email {
+  .contact { margin-top: var(--section); }
+  .ground { display: flex; height: 1.5rem; }
+  .ground span { flex: 1; background: var(--plate); }
+  .shell { padding-block: clamp(var(--s12), 6vw, 6rem) calc(var(--s8) + env(safe-area-inset-bottom, 0px)); }
+  .call {
     display: block;
-    margin: var(--space-16) 0;
+    margin: var(--s4) 0 clamp(var(--s12), 8vw, 8rem);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-wrap: balance;
   }
-
-  .contact-arrow {
-    display: inline-block;
-    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
-  }
-
-  .contact-email:hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-thin);
-    text-underline-offset: var(--space-2);
-  }
-
-  .contact-email:hover .contact-arrow {
-    transform: translateX(var(--space-1));
-  }
-
-  .contact-bottom {
-    display: grid;
-    align-items: baseline;
-    grid-template-columns: 1fr auto 1fr;
-    gap: var(--space-8);
-  }
-
-  .contact-bottom p {
-    margin: 0;
-  }
-
-  .contact-bottom > p:last-child {
-    text-align: right;
-  }
-
-  .contact-details { min-width: 0; }
-  .contact-address {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    font-family: var(--font-body);
-    font-size: var(--type-scale-sm);
-    font-weight: var(--type-weight-regular);
-    letter-spacing: var(--type-tracking-normal);
-    overflow-wrap: anywhere;
-    text-transform: none;
-  }
-
-  .social-links {
-    display: flex;
-    gap: var(--space-6);
-  }
-  .social-links a { display: inline-flex; min-height: 2.75rem; align-items: center; }
-  .social-links a:hover, .contact-address:hover {
-    text-decoration: underline;
-    text-underline-offset: var(--space-1);
-  }
-
-  @media (max-width: 800px) {
-    .contact-note {
-      display: none;
-    }
-
-    .contact-email {
-      margin: var(--space-12) 0;
-    }
-
-    .contact-bottom {
-      display: flex;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-
-    .social-links {
-      flex-wrap: wrap;
-    }
-
-    .contact-bottom > p:last-child {
-      text-align: left;
-    }
-  }
+  @media (hover: hover) { .call:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.1em; } }
+  .foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s4) var(--s8); }
+  .foot ul { display: flex; gap: var(--s6); }
 </style>

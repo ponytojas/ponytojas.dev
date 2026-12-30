@@ -1,37 +1,41 @@
 ---
-import ProjectCard from "@/components/ProjectCard.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
+import ProjectPrint from "@/components/ProjectPrint.astro";
 import { featuredProjects } from "@/data/site";
 ---
 
-<section class="work-section" id="work">
+<section class="section" id="work">
   <div class="shell">
-    <SectionHeading
-      label="Selected work · 2025–26"
-      intro="Tools, systems and experiments built around a real need."
-    >
-      Work that earns its keep.
-    </SectionHeading>
-    <div class="projects-list" role="list" aria-label="Selected projects">
-      {
-        featuredProjects.map((project) => (
-          <ProjectCard project={project} total={featuredProjects.length} />
-        ))
-      }
-    </div>
+    <h2>Work that earns its keep.</h2>
+    <ul class="prints">
+      {featuredProjects.map((project) => (
+        <li>
+          <a href={`/work/${project.slug}`}>
+            <div class="sheet"><ProjectPrint slug={project.slug} ink={project.ink} /></div>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <p class="small muted">{project.category}, {project.year}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .work-section {
-    padding: var(--section-space) 0 0;
+  .prints {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(var(--s12), 5vw, 5rem) var(--gap);
   }
-
-  .projects-list {
-    margin-top: var(--space-16);
-  }
-
-  .projects-list > :global(.project-row:first-child) {
-    border-top-color: var(--color-border-strong);
+  li { grid-column: span 2; }
+  li:nth-child(-n + 2) { grid-column: span 3; }
+  a { display: block; }
+  .sheet { overflow: hidden; }
+  h3 { margin: var(--s4) 0 var(--s2); font-size: var(--text-l); }
+  @media (hover: hover) { a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; } }
+  p { max-width: 44ch; line-height: 1.4; }
+  .small { margin-top: var(--s2); }
+  @media (max-width: 800px) {
+    li, li:nth-child(-n + 2) { grid-column: 1 / -1; }
   }
 </style>

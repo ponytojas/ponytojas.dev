@@ -1,105 +1,114 @@
 ---
-import ExperienceItem from "@/components/ExperienceItem.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
 import { careerEntries } from "@/data/site";
 ---
 
-<section class="experience-section" id="experience">
+<section class="section" id="experience">
   <div class="shell">
-    <SectionHeading label="Experience · 2017–Now">
-      Nine years in the making.
-    </SectionHeading>
+    <h2>Nine years in the making.</h2>
 
-    <div class="experience-list" data-accordion>
-      {
-        careerEntries.map((item, index) => (
-          <ExperienceItem item={item} index={index} expanded={index === 0} />
-        ))
-      }
+    <div class="stages">
+      {careerEntries.map((item, index) => (
+        <details id={`career-${item.slug}`} name="career" open={index === 0} data-ink={item.ink}>
+          <summary>
+            <span class="bar" aria-hidden="true"></span>
+            <span class="company">{item.company}</span>
+            <span class="role">{item.role.replace(" · ", ", ")}</span>
+            <span class="time">{item.time}</span>
+          </summary>
+          <div class="fold">
+            <div class="detail">
+              <p>{item.summary}</p>
+              <p class="small muted">{item.tags.join(", ")}</p>
+              <a class="link small" href={item.website} target="_blank" rel="noreferrer">Visit {item.company}</a>
+            </div>
+          </div>
+        </details>
+      ))}
     </div>
 
-    <a
-      class="publication"
-      href="https://ieeexplore.ieee.org/abstract/document/10796909"
-      target="_blank"
-      rel="noreferrer"
-    >
-      <span class="publication-label meta">Published Article · IEEE · Dec 2024</span>
-      <strong
-        >Evaluating V2X communications in the CARLA simulator for collaborative
-        planning</strong
-      >
-      <span class="publication-arrow" aria-hidden="true">↗</span>
-    </a>
+    <p class="publication">
+      Also published:{" "}
+      <a class="link" href="https://ieeexplore.ieee.org/abstract/document/10796909" target="_blank" rel="noreferrer">Evaluating V2X communications in the CARLA simulator for collaborative planning</a>
+      <span class="muted">IEEE, December 2024</span>
+    </p>
   </div>
 </section>
 
-
+<script>
+  // The hero links point at these entries: open the one being visited. It opens
+  // without animation, so the page height is final before the scroll starts.
+  const openStage = (hash: string) => {
+    const stage = hash.startsWith("#career-") && document.getElementById(hash.slice(1));
+    if (!(stage instanceof HTMLDetailsElement) || stage.open) return;
+    const list = stage.parentElement!;
+    list.dataset.instant = "";
+    stage.open = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => delete list.dataset.instant));
+  };
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("[data-career-link]");
+    if (link) openStage(link.hash);
+  }, { capture: true });
+  document.addEventListener("astro:page-load", () => openStage(location.hash));
+</script>
 
 <style>
-  .experience-section {
-    padding: var(--section-space) 0 0;
-  }
-
-  .experience-list {
-    margin-top: var(--space-16);
-    border-top: var(--border-thin) solid var(--color-border-strong);
-  }
-
-  .publication {
+  details { position: relative; border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary, .detail {
     display: grid;
-    align-items: baseline;
-    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
-    column-gap: var(--layout-gutter);
-    padding-block: var(--space-8);
-    border-bottom: var(--border-thin) solid var(--color-border);
+    grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 5fr) 8rem;
+    column-gap: var(--gap);
+  }
+  summary { align-items: center; padding-block: var(--s4); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+
+  /* The bar belongs to the whole entry, so it grows as the entry unfolds. */
+  .bar {
+    --thin: 0.75rem;
+    --full: 2.5rem;
+    position: absolute;
+    top: var(--s4);
+    bottom: var(--s4);
+    left: 0;
+    width: var(--thin);
+    background: var(--plate);
+    transition: width 280ms var(--ease);
+  }
+  [open] .bar { width: var(--full); }
+  @media (hover: hover) and (pointer: fine) { summary:hover .bar { width: var(--full); } }
+
+  .company { grid-column: 2; font-size: var(--text-l); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .role, .time { font-size: var(--text-s); line-height: 1.35; }
+  .time { text-align: right; font-variant-numeric: tabular-nums; }
+  .detail { padding-block: var(--s2) var(--s8); }
+  .detail > * { grid-column: 2 / 4; max-width: 62ch; }
+  .detail .small { margin-top: var(--s3); }
+  .detail .link { justify-self: start; }
+
+  /* Unfolding. Browsers without ::details-content open and close at once. */
+  details::details-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 220ms var(--ease), opacity 120ms ease-out, content-visibility 220ms allow-discrete;
+  }
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 320ms var(--ease), opacity 240ms ease-out 60ms, content-visibility 320ms allow-discrete;
+  }
+  .fold { min-height: 0; overflow: hidden; }
+  [data-instant] details::details-content, [data-instant] .bar { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content, details[open]::details-content { transition: none; }
   }
 
-  /* Same column lines as the section title (col 4) and the arrow (col 12). */
-  .publication-label {
-    grid-column: 1 / 4;
-    color: var(--color-text-muted);
-  }
-
-  .publication strong { grid-column: 4 / 12; }
-  .publication-arrow { grid-column: 12; justify-self: end; }
-
-  .publication strong {
-    max-width: 40ch;
-    font-family: var(--font-display);
-    font-size: clamp(var(--type-scale-lg), 2.5vw, var(--type-scale-xl));
-    font-weight: var(--type-weight-bold);
-    letter-spacing: var(--type-tracking-tight);
-    line-height: var(--type-line-height-tight);
-  }
-
-  .publication:hover strong {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-thin);
-    text-underline-offset: var(--space-2);
-  }
-
-  .publication-arrow {
-    font-size: var(--type-scale-lg);
-    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
-  }
-
-  .publication:hover .publication-arrow {
-    transform: translateX(var(--space-1));
-  }
-
+  .publication { max-width: 62ch; margin-top: var(--s12); }
   @media (max-width: 800px) {
-    .publication {
-      grid-template-columns: 1fr auto;
-      gap: var(--space-4);
-    }
-
-    .publication-label {
-      grid-column: 1 / -1;
-    }
-
-    .publication strong { grid-column: 1; }
-    .publication-arrow { grid-column: 2; }
+    summary, .detail { grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: var(--s3); }
+    .bar { --thin: 0.625rem; --full: 1.5rem; }
+    .role { grid-column: 2 / 4; grid-row: 2; margin-top: var(--s1); color: var(--muted); }
   }
-
 </style>
