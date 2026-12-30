@@ -15,20 +15,22 @@ for (const route of routes) {
     const { width, height } = page.viewportSize()!;
     for (const w of new Set([width, 320])) {
       await page.setViewportSize({ width: w, height });
-      const wide = await page.evaluate(() => {
-        const limit = document.documentElement.clientWidth + 1;
-        // oxlint-disable-next-line unicorn/consistent-function-scoping -- runs inside the browser
-        const clipped = (element: Element) => {
-          for (let a = element.parentElement; a && a !== document.body; a = a.parentElement) {
-            if (getComputedStyle(a).overflowX !== "visible") return true;
-          }
-          return false;
-        };
-        return [...document.querySelectorAll("body *")]
-          .filter((e) => e.getBoundingClientRect().right > limit && !clipped(e))
-          .map((e) => `${e.tagName}.${e.getAttribute("class")}`);
-      });
-      expect(wide, `elements wider than ${w}px`).toEqual([]);
+      const wide = () =>
+        page.evaluate(() => {
+          const limit = document.documentElement.clientWidth + 1;
+          // oxlint-disable-next-line unicorn/consistent-function-scoping -- runs inside the browser
+          const clipped = (element: Element) => {
+            for (let a = element.parentElement; a && a !== document.body; a = a.parentElement) {
+              if (getComputedStyle(a).overflowX !== "visible") return true;
+            }
+            return false;
+          };
+          return [...document.querySelectorAll("body *")]
+            .filter((e) => e.getBoundingClientRect().right > limit && !clipped(e))
+            .map((e) => `${e.tagName}.${e.getAttribute("class")}`);
+        });
+      // Polled, because WebKit may still be applying the new size.
+      await expect.poll(wide, { message: `elements wider than ${w}px` }).toEqual([]);
     }
     await page.setViewportSize({ width, height });
 
