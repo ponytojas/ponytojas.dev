@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Mark from "@/components/Mark.astro";
 import ImageViewer from "@/components/ImageViewer.astro";
 import ProjectPrint from "@/components/ProjectPrint.astro";
 import TagList from "@/components/ui/TagList.astro";
@@ -24,7 +25,10 @@ const { Content } = project;
 >
   <header class="case-header" data-ink={project.ink}>
     <nav class="shell case-nav" aria-label="Project navigation">
-      <a href="/">Daniel Villalobos</a>
+      <a class="home" href="/">
+        <Mark plain />
+        Daniel Villalobos
+      </a>
       <a href="/#work">All work</a>
     </nav>
 
@@ -116,6 +120,9 @@ const { Content } = project;
     font-weight: 600;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
+  }
+  .case-nav .home {
+    gap: var(--s3);
   }
   @media (hover: hover) {
     .case-nav a:hover {

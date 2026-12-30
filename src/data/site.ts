@@ -110,6 +110,15 @@ export const careerEntries: CareerEntry[] = [
   },
 ];
 
+/** The hero counts ten years, one per letter of VILLALOBOS. */
+const careerEnd = careerEntries.at(-1)!.since + "VILLALOBOS".length;
+
+/** Companies, oldest first, with the years the hero gives each one. */
+export const careerStages = careerEntries.toReversed().map(({ ink, since }, order, all) => ({
+  ink,
+  years: (all[order + 1]?.since ?? careerEnd) - since,
+}));
+
 export const engineeringPrinciples = [
   {
     number: "01",

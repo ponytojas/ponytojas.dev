@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Mark from "@/components/Mark.astro";
 import NotePrint from "@/components/NotePrint.astro";
 import { getAllBlogPosts, type BlogPost } from "@/data/blog";
 import { formatDate } from "@/lib/formatDate";
@@ -50,7 +51,10 @@ const structuredData = {
 >
   <header class="note-header" data-ink={post.ink}>
     <nav class="note-nav shell" aria-label="Note navigation">
-      <a href="/">Daniel Villalobos</a>
+      <a class="home" href="/">
+        <Mark plain />
+        Daniel Villalobos
+      </a>
       <a href="/#notes">All notes</a>
     </nav>
     <div class="note-hero shell">
@@ -110,6 +114,9 @@ const structuredData = {
     font-weight: 600;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
+  }
+  .note-nav .home {
+    gap: var(--s3);
   }
   @media (hover: hover) {
     .note-nav a:hover {

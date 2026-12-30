@@ -28,6 +28,7 @@ Tests run against `dist`, so build first. Run `pnpm check` before you push.
 | `src/content/experiences`, `src/content/publications` | Longer texts that no page renders. The visible career text is in `site.ts`              |
 | `src/components/ProjectPrint.astro`                   | One SVG print per project                                                               |
 | `src/components/NotePrint.astro`                      | One wide SVG print per note, drawn from the `rule` in `blog.ts`                         |
+| `src/components/Mark.astro`                           | The logo: career stripes, one unit per year, from `careerStages` in `site.ts`           |
 | `src/lib/viewer.ts`                                   | Image viewer: swipe, pinch, zoom, keyboard                                              |
 | `src/data/letterforms.ts`                             | Generated outlines of the hero letters. Do not edit by hand                             |
 | `src/styles/tokens.css`                               | Colours, type scale, spacing. Use these variables, not literal values                   |
@@ -48,6 +49,7 @@ To add or change a project, note or job, follow `.claude/skills/manage-portfolio
 
 - Wide content in MDX (diagrams, tables) can stretch the page sideways on phones. The `pages` tests catch it at 320px.
 - `inkColor` in `site.ts` repeats the ink values of `tokens.css`, because meta tags cannot read CSS variables. Change both.
+- `icon.svg`, `icon-180.png` and `favicon.ico` in `public/` are static copies of the logo. Redraw them when a career year or an ink changes.
 - Scripts must start on `astro:page-load`: `ClientRouter` replaces pages without a reload.
 - An Nginx `location` with its own `error_page` or `add_header` loses the ones it would inherit.
 - TypeScript stays on 6: `@astrojs/check` does not support 7 yet. `pnpm-workspace.yaml` explains the other pins.

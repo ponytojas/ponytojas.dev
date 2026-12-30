@@ -1,12 +1,12 @@
 ---
-import { careerEntries } from "@/data/site";
+import { careerStages } from "@/data/site";
 ---
 
 <footer class="contact" id="contact">
   <!-- The ground line the hero pillars stand on: same years, same inks. -->
   <div class="ground" aria-hidden="true">
-    {[...careerEntries].reverse().map(({ ink }) => (
-      <span data-ink={ink}></span>
+    {careerStages.map(({ ink, years }) => (
+      <span data-ink={ink} style={`flex-grow: ${years}`} />
     ))}
   </div>
   <div class="shell">
@@ -56,7 +56,7 @@ import { careerEntries } from "@/data/site";
     height: 1.5rem;
   }
   .ground span {
-    flex: 1;
+    flex-basis: 0;
     background: var(--plate);
   }
   .shell {
